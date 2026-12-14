@@ -1,0 +1,29 @@
+name: ci
+on: [push, pull_request]
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    defaults: { run: { working-directory: backend } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -r requirements.txt -r requirements-dev.txt
+      - run: python -m pytest -q
+  frontend:
+    runs-on: ubuntu-latest
+    defaults: { run: { working-directory: frontend } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "20" }
+      - run: npm install
+      - run: npm run build
+  # Example: use PRAVIA as a release gate for an AI application (UC-03)
+  # ai-release-gate:
+  #   runs-on: ubuntu-latest
+  #   steps:
+  #     - uses: actions/checkout@v4
+  #     - run: pip install -r backend/requirements.txt
+  #     - run: cd backend && python -m app.cli run ../examples/run_spec.yaml
+  #       env: { PRAVIA_API: "${{ secrets.PRAVIA_API }}", PRAVIA_TOKEN: "${{ secrets.PRAVIA_TOKEN }}" }

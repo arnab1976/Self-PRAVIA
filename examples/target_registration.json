@@ -1,0 +1,24 @@
+{
+  "name": "qwen-14b-vllm",
+  "engine": "vllm",
+  "engine_version": "0.x (pinned)",
+  "adapter": "openai_compat",
+  "url": "http://gpu1:8000/v1",
+  "model": {
+    "id": "Qwen-14B-Instruct",
+    "precision": "bf16",
+    "max_context": 8192
+  },
+  "sampling": {
+    "temperature": 0,
+    "top_p": 1,
+    "max_tokens": 512
+  },
+  "hardware": {
+    "gpu": "L40S",
+    "count": 1,
+    "replicas": 1
+  },
+  "metrics_endpoint": "http://gpu1:8000/metrics",
+  "cost_profile": "l40s_x1"
+}

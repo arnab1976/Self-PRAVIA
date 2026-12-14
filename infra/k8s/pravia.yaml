@@ -1,0 +1,54 @@
+# Minimal Kubernetes deployment (one namespace for the platform). For dedicated-schema / dedicated-cluster
+# tenants, see docs/MULTI_TENANCY.md. Convert to a Helm chart as part of Phase 3.
+apiVersion: v1
+kind: Namespace
+metadata: { name: pravia }
+---
+apiVersion: v1
+kind: Secret
+metadata: { name: pravia-secrets, namespace: pravia }
+stringData:
+  DATABASE_URL: postgresql+psycopg://pravia:CHANGE_ME@postgres:5432/pravia
+  JWT_SECRET: CHANGE_ME_TO_A_LONG_RANDOM_SECRET
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: pravia-api, namespace: pravia }
+spec:
+  replicas: 2
+  selector: { matchLabels: { app: pravia-api } }
+  template:
+    metadata: { labels: { app: pravia-api } }
+    spec:
+      containers:
+        - name: api
+          image: ghcr.io/YOUR_ORG/pravia-api:latest
+          ports: [{ containerPort: 8000 }]
+          envFrom: [{ secretRef: { name: pravia-secrets } }]
+          env: [{ name: PRAVIA_MODE, value: live }, { name: SEED_DEMO_DATA, value: "false" }]
+          readinessProbe: { httpGet: { path: /api/health, port: 8000 } }
+          resources: { requests: { cpu: 250m, memory: 512Mi }, limits: { cpu: "2", memory: 2Gi } }
+---
+apiVersion: v1
+kind: Service
+metadata: { name: api, namespace: pravia }
+spec: { selector: { app: pravia-api }, ports: [{ port: 8000, targetPort: 8000 }] }
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: pravia-web, namespace: pravia }
+spec:
+  replicas: 2
+  selector: { matchLabels: { app: pravia-web } }
+  template:
+    metadata: { labels: { app: pravia-web } }
+    spec:
+      containers:
+        - name: web
+          image: ghcr.io/YOUR_ORG/pravia-web:latest
+          ports: [{ containerPort: 80 }]
+---
+apiVersion: v1
+kind: Service
+metadata: { name: web, namespace: pravia }
+spec: { selector: { app: pravia-web }, ports: [{ port: 80, targetPort: 80 }] }

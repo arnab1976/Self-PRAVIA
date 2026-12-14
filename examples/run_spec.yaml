@@ -1,0 +1,17 @@
+# Run Spec (input) - used by `python -m app.cli run examples/run_spec.yaml` and POST /api/runs
+use_case: UC-01
+suite: suite-uc-01
+dataset: s3://pravia/datasets/support_faq_v3.jsonl
+quality:
+  pass_threshold_Q: 0.8
+latency_slo: { ttft_ms_p95: 800, e2e_ms_p95: 4000, client_timeout_ms: 8000 }
+load:
+  steady: { rate_rps: 20, duration_s: 540 }
+  burst: { base_rps: 20, burst_rps: 120, burst_s: 30, bursts: 3, gap_s: 120 }
+  client_retry: { max_retries: 2, backoff: exponential }
+targets:
+  - { key: vllm,   adapter: openai_compat, url: "http://gpu1:8000/v1",  model: "Qwen/Qwen2.5-14B-Instruct" }
+  - { key: sglang, adapter: openai_compat, url: "http://gpu1:30000/v1", model: "Qwen/Qwen2.5-14B-Instruct" }
+gates: { min_quality_pass_rate: 0.92, max_timeout_rate: 0.01, max_recovery_s: 60, max_caor_usd_per_1k: 2.0 }
+gpu_profile: l40s
+replicas: 1

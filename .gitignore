@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.venv/
+*.db
+.pytest_cache/
+.ruff_cache/
+node_modules/
+dist/
+.env
+.DS_Store
+evidence_pack.json

@@ -1,0 +1,3374 @@
+{
+  "portal": {
+    "meta": {
+      "name": "PRAVIA",
+      "fullName": "Performance, Reliability & Assurance Validation for Inference & Agents",
+      "tagline": "Evidence-grade assurance for every AI engine and agent",
+      "version": "1.0",
+      "oneLiner": "Engine-agnostic evaluation, validation, benchmarking and evidence for LLM, RAG and agentic systems running on Ollama, vLLM, SGLang and commercial model APIs."
+    },
+    "background": [
+      "Enterprises can now run models almost anywhere: on a laptop with Ollama, at scale with vLLM, for agent-heavy workloads with SGLang, or through commercial APIs. Choosing and tuning the engine is <b>inference engineering</b>.",
+      "What is missing is <b>assurance engineering</b>: proof that a given model, on a given engine, under real traffic, produces answers that are correct, safe, consistent, on time and worth what they cost.",
+      "PRAVIA closes this gap. It runs the same evaluation suite against any target system, measures quality, latency, burst resilience, agent reliability and cost together, and turns the result into an auditable <b>evidence pack</b> that engineering, finance, risk and business leaders can act on."
+    ],
+    "sourceIdeas": [
+      {
+        "title": "Trust is not fluency",
+        "text": "Measure whether AI-assisted work reliably meets business requirements, not how often people use AI.",
+        "icon": "&#129504;"
+      },
+      {
+        "title": "Price inference under peak traffic",
+        "text": "Replay the same requests evenly and in bursts; count only answers that meet both the quality bar and the deadline; measure recovery.",
+        "icon": "&#9889;"
+      },
+      {
+        "title": "ROI is reliable value delivered",
+        "text": "Five dimensions: efficiency, quality, human productivity, customer and revenue impact, risk and governance.",
+        "icon": "&#128200;"
+      },
+      {
+        "title": "Different engines, one assurance layer",
+        "text": "Ollama, vLLM and SGLang change speed and cost; they do not guarantee correctness or security.",
+        "icon": "&#129513;"
+      }
+    ],
+    "vision": "Make every enterprise AI decision provable. Any model, on any engine, for any workflow, ships with evidence that it is accurate, resilient under real load, reliable as an agent, governed, and worth what it costs.",
+    "purpose": [
+      "Give organisations one consistent way to evaluate and compare AI systems, independent of inference engine or vendor.",
+      "Replace usage metrics (logins, prompts per user) with reliability metrics (acceptable, on-time, consistent outcomes).",
+      "Give finance and engineering a shared cost basis that reflects behaviour under peak traffic, not only average load.",
+      "Produce defensible, versioned evidence for release decisions, audits and AI governance boards.",
+      "Raise workforce maturity from using AI to knowing when AI output can be trusted."
+    ],
+    "objectives": [
+      {
+        "id": "OBJ-1",
+        "text": "Deliver an engine bake-off and peak-traffic pricing capability (CAOR) in the v0.1 Lab release.",
+        "measure": "UC-01 and UC-02 run end-to-end by Week 10"
+      },
+      {
+        "id": "OBJ-2",
+        "text": "Make evaluation results reproducible and auditable.",
+        "measure": "Repeat-run variance under 5%; every number linked to run lineage"
+      },
+      {
+        "id": "OBJ-3",
+        "text": "Make AI releases as disciplined as software releases.",
+        "measure": "Two design partners using the CI/CD gate by v0.5"
+      },
+      {
+        "id": "OBJ-4",
+        "text": "Prove agents are dependable, not just impressive.",
+        "measure": "Agent reliability certification with pass^k for every agent in scope"
+      },
+      {
+        "id": "OBJ-5",
+        "text": "Tie AI investment to reliable, measured value.",
+        "measure": "At least one documented decision changed by CAOR / ROI evidence"
+      },
+      {
+        "id": "OBJ-6",
+        "text": "Raise workforce trust calibration.",
+        "measure": "Teams mapped to the 3-stage maturity model with rising error-detection rate"
+      },
+      {
+        "id": "OBJ-7",
+        "text": "Be fast to adopt.",
+        "measure": "Time to first engine comparison under 30 minutes from install"
+      }
+    ],
+    "problems": [
+      [
+        "Model looks cheap in a pilot but the bill spikes in production",
+        "Benchmarks use evenly spaced requests; bursts cause queues, timeouts and retries",
+        "Burst replay, recovery time and CAOR expose the true cost"
+      ],
+      [
+        "Faster engine adopted, accuracy quietly drops",
+        "Engine swap, quantisation or batching changes outputs; nobody re-tests quality",
+        "Quality suite runs on every engine and config change"
+      ],
+      [
+        "Agent demos well, fails in production",
+        "Tool calls, JSON output and multi-turn context are not tested at scale",
+        "Agent reliability harness with pass^k consistency"
+      ],
+      [
+        "AI business case not believed",
+        "ROI framed only as headcount savings; no measured evidence",
+        "Five-dimension ROI ledger fed by measured results"
+      ],
+      [
+        "Staff approve wrong AI answers",
+        "High fluency, low calibration; nobody measures error detection",
+        "Seeded-error drills and trust maturity scoring"
+      ],
+      [
+        "Audit asks why a model was approved",
+        "Results live in notebooks and slides, not versioned",
+        "Signed evidence vault with full lineage"
+      ]
+    ],
+    "modules": [
+      {
+        "id": "M1",
+        "name": "Engine Adapter SDK",
+        "icon": "&#128268;",
+        "does": "Uniform connector to any target: Ollama, vLLM, SGLang, TensorRT-LLM, llama.cpp, cloud APIs, or a customer RAG / agent endpoint. Captures token timings and engine telemetry.",
+        "outputs": "Normalised request/response trace"
+      },
+      {
+        "id": "M2",
+        "name": "Quality Evaluator",
+        "icon": "&#9989;",
+        "does": "Golden datasets, exact and semantic match, rubric-based LLM-as-judge with calibration, RAG faithfulness, hallucination and safety probes.",
+        "outputs": "Per-item scores, quality pass rate"
+      },
+      {
+        "id": "M3",
+        "name": "Load & Burst Lab",
+        "icon": "&#9889;",
+        "does": "Replays the identical request set twice: steady and clustered bursts. Measures latency distribution, timeouts, retries, queue drain and recovery.",
+        "outputs": "Goodput, recovery time, CAOR"
+      },
+      {
+        "id": "M4",
+        "name": "Agent Reliability Harness",
+        "icon": "&#129302;",
+        "does": "Sandboxed tool mocks and scenario scripts. Tests tool-call correctness, schema validity, context retention, task completion and repeat consistency.",
+        "outputs": "Agent reliability score, failure taxonomy"
+      },
+      {
+        "id": "M5",
+        "name": "Cost & ROI Ledger",
+        "icon": "&#128176;",
+        "does": "Cost models for GPUs (on-prem / cloud / spot) and APIs; maps measured results to the five ROI dimensions.",
+        "outputs": "CAOR, ROI scorecard, business case pack"
+      },
+      {
+        "id": "M6",
+        "name": "Human Review & Trust Studio",
+        "icon": "&#128101;",
+        "does": "Blind review queues, seeded-error drills, reviewer calibration and agreement. Places teams on the three-stage maturity model.",
+        "outputs": "Trust maturity score per team"
+      },
+      {
+        "id": "M7",
+        "name": "Evidence Vault & Gates",
+        "icon": "&#128274;",
+        "does": "Versioned suites, signed reports, audit trail, policy thresholds and CI/CD release gates.",
+        "outputs": "Evidence pack, pass/fail gate"
+      }
+    ],
+    "maturity": [
+      {
+        "stage": "Stage 1",
+        "name": "AI Tool User",
+        "desc": "Uses AI daily; cannot tell when it is wrong.",
+        "support": "Guardrails and seeded-error drills",
+        "color": "#64748b"
+      },
+      {
+        "stage": "Stage 2",
+        "name": "AI Toolmate",
+        "desc": "Challenges outputs; knows when to verify and escalate.",
+        "support": "Review tooling and calibrated metrics",
+        "color": "#0f9488"
+      },
+      {
+        "stage": "Stage 3",
+        "name": "AI Assurance Amplifier",
+        "desc": "Designs checks; turns AI work into measured, defensible value.",
+        "support": "Authors own suites and release gates",
+        "color": "#2563eb"
+      }
+    ],
+    "notList": [
+      "Not an inference engine or model host. It tests engines; it does not replace them.",
+      "Not a generic observability or tracing tool. It produces controlled, comparable experiments and decisions, not just logs.",
+      "Not a public leaderboard. Suites are private to the customer and reflect their workloads."
+    ],
+    "personas": [
+      {
+        "role": "AI platform / MLOps engineer",
+        "icon": "&#128736;",
+        "q": "Which engine and configuration should we run, and how much capacity do we need?",
+        "uses": "Adapters, Load & Burst Lab, engine comparison report"
+      },
+      {
+        "role": "ML / LLM application engineer",
+        "icon": "&#128187;",
+        "q": "Did my prompt, model or RAG change make things better or worse?",
+        "uses": "Quality Evaluator, CI/CD gate, regression diffs"
+      },
+      {
+        "role": "Agent developer",
+        "icon": "&#129302;",
+        "q": "Will my agent call the right tools, in valid formats, every time?",
+        "uses": "Agent Reliability Harness, pass^k, failure taxonomy"
+      },
+      {
+        "role": "FinOps / CFO office",
+        "icon": "&#128181;",
+        "q": "What does a good AI answer actually cost us at peak?",
+        "uses": "CAOR, cost models, ROI ledger"
+      },
+      {
+        "role": "Model risk / compliance",
+        "icon": "&#9878;",
+        "q": "Can we prove why this model was approved and that it stays within policy?",
+        "uses": "Evidence Vault, policy thresholds, audit trail"
+      },
+      {
+        "role": "Business process owner",
+        "icon": "&#128188;",
+        "q": "Is AI improving my process reliably, and is the team using it safely?",
+        "uses": "ROI scorecard, Trust Studio dashboards"
+      },
+      {
+        "role": "CTO / Head of AI",
+        "icon": "&#127919;",
+        "q": "Where should we invest, and what is safe to scale?",
+        "uses": "Portfolio view across use cases, maturity heatmap"
+      }
+    ],
+    "usecases": [
+      {
+        "id": "UC-01",
+        "title": "Inference engine bake-off",
+        "prio": "P1",
+        "release": "v0.1 Lab",
+        "actor": "AI platform engineer",
+        "trigger": "Team must choose between Ollama, vLLM and SGLang (or self-host vs API) for a model.",
+        "flow": [
+          "Register targets with the same model and quantisation",
+          "Attach the same golden suite and request trace",
+          "Run steady and burst replays on each target",
+          "Compare quality pass rate, p95/p99 latency, goodput and CAOR side by side"
+        ],
+        "outputs": "Engine comparison report with a recommended configuration and confidence notes.",
+        "value": "Avoids choosing on raw tokens/second alone; prevents silent accuracy loss from engine or quantisation changes.",
+        "modules": [
+          "M1",
+          "M2",
+          "M3",
+          "M5"
+        ],
+        "agents": [
+          "orchestrator",
+          "connector",
+          "suite",
+          "traffic",
+          "judge",
+          "telemetry",
+          "cost",
+          "gate",
+          "scribe"
+        ],
+        "preset": {
+          "targets": [
+            "vllm",
+            "sglang",
+            "ollama"
+          ],
+          "burst": 120
+        }
+      },
+      {
+        "id": "UC-02",
+        "title": "Peak-traffic readiness and capacity sizing",
+        "prio": "P1",
+        "release": "v0.1 Lab",
+        "actor": "AI platform engineer with FinOps",
+        "trigger": "An upcoming traffic event (sales campaign, month-end, results day, enrolment window) or a new SLO.",
+        "flow": [
+          "Import or synthesise a peak trace (e.g. support assistant hit by order-status questions)",
+          "Replay at increasing burst intensities and replica counts",
+          "Measure timeouts, retry amplification, queue drain and recovery time",
+          "Find the cheapest configuration that holds the SLO through and after the burst"
+        ],
+        "outputs": "Capacity curve: replicas vs goodput vs CAOR.",
+        "value": "Right-sized capacity; no surprise bills or outages during peaks.",
+        "modules": [
+          "M1",
+          "M3",
+          "M5"
+        ],
+        "agents": [
+          "orchestrator",
+          "connector",
+          "traffic",
+          "telemetry",
+          "cost",
+          "gate",
+          "scribe"
+        ],
+        "preset": {
+          "targets": [
+            "vllm",
+            "sglang"
+          ],
+          "burst": 180
+        }
+      },
+      {
+        "id": "UC-03",
+        "title": "Model and prompt release gate in CI/CD",
+        "prio": "P2",
+        "release": "v0.5 Pro",
+        "actor": "LLM application engineer",
+        "trigger": "Pull request changes a prompt, model version, retrieval setting or engine flag.",
+        "flow": [
+          "CI job calls the PRAVIA CLI with the application suite",
+          "Results compared with the last approved baseline",
+          "Policy engine applies thresholds",
+          "Build passes or fails with a diff report and PR comment"
+        ],
+        "outputs": "Pass/fail gate, regression diff by item, signed run record.",
+        "value": "Stops regressions before users see them; makes AI releases as disciplined as software releases.",
+        "modules": [
+          "M2",
+          "M7"
+        ],
+        "agents": [
+          "orchestrator",
+          "suite",
+          "judge",
+          "gate",
+          "scribe"
+        ],
+        "preset": {
+          "targets": [
+            "vllm"
+          ],
+          "burst": 100
+        }
+      },
+      {
+        "id": "UC-04",
+        "title": "Agent reliability certification",
+        "prio": "P2",
+        "release": "v0.5 Pro",
+        "actor": "Agent developer, model risk",
+        "trigger": "An agent (support, IT operations, claims, procurement, coding) is proposed for production or wider rollout.",
+        "flow": [
+          "Run scripted multi-turn scenarios against mocked tools",
+          "Repeat each scenario k times",
+          "Check tool selection, arguments, JSON schema validity, context retention, task completion",
+          "Flag unsafe-action attempts and classify failures"
+        ],
+        "outputs": "Agent reliability score, pass^k, failure taxonomy (wrong tool, bad args, schema break, lost context, loop).",
+        "value": "Evidence that an agent is dependable, not just impressive in a demo.",
+        "modules": [
+          "M4",
+          "M7"
+        ],
+        "agents": [
+          "orchestrator",
+          "suite",
+          "agenttest",
+          "judge",
+          "privacy",
+          "gate",
+          "scribe"
+        ],
+        "preset": {
+          "targets": [
+            "sglang",
+            "vllm"
+          ],
+          "burst": 90
+        }
+      },
+      {
+        "id": "UC-05",
+        "title": "Model and vendor procurement evaluation",
+        "prio": "P2",
+        "release": "v0.5 Pro",
+        "actor": "CTO office, procurement, AI platform",
+        "trigger": "Selecting between commercial APIs, open-weight models or a fine-tuned model.",
+        "flow": [
+          "Same private suite run against all candidates",
+          "Costs normalised across GPU and API pricing",
+          "Data-residency and security checks recorded",
+          "Vendor scorecard produced"
+        ],
+        "outputs": "Vendor scorecard with quality, latency, CAOR and risk notes.",
+        "value": "Objective, repeatable buying decisions using the enterprise's own workloads.",
+        "modules": [
+          "M1",
+          "M2",
+          "M3",
+          "M5",
+          "M7"
+        ],
+        "agents": [
+          "orchestrator",
+          "connector",
+          "suite",
+          "traffic",
+          "judge",
+          "cost",
+          "privacy",
+          "gate",
+          "scribe"
+        ],
+        "preset": {
+          "targets": [
+            "vllm",
+            "cloud"
+          ],
+          "burst": 120
+        }
+      },
+      {
+        "id": "UC-06",
+        "title": "AI ROI evidence pack",
+        "prio": "P3",
+        "release": "v1.0 Enterprise",
+        "actor": "Business owner with finance",
+        "trigger": "A business case or quarterly review for an AI-enabled process.",
+        "flow": [
+          "Efficiency: cycle time and rework",
+          "Quality: error rate",
+          "Productivity: capacity freed",
+          "Customer and revenue: conversion or CSAT",
+          "Risk and governance: policy incidents"
+        ],
+        "outputs": "ROI scorecard with evidence links; avoided-correction cost; confidence ranges.",
+        "value": "Business cases built on reliable delivered value, not only headcount savings.",
+        "modules": [
+          "M5",
+          "M7"
+        ],
+        "agents": [
+          "orchestrator",
+          "cost",
+          "roi",
+          "scribe"
+        ],
+        "preset": {
+          "targets": [
+            "vllm"
+          ],
+          "burst": 100
+        }
+      },
+      {
+        "id": "UC-07",
+        "title": "Workforce AI trust calibration",
+        "prio": "P3",
+        "release": "v1.0 Enterprise",
+        "actor": "AI enablement lead, HR / L&D, risk",
+        "trigger": "Organisation rolls out AI assistants widely and wants to know whether staff can catch bad output.",
+        "flow": [
+          "Seed known-wrong or unsafe AI answers into blind review queues",
+          "Measure detection rate, false approvals, justification quality and time",
+          "Assign teams to maturity stages",
+          "Schedule targeted drills"
+        ],
+        "outputs": "Trust maturity heatmap by team; individual calibration trends.",
+        "value": "Moves teams from AI Tool User to AI Assurance Amplifier with measurable progress.",
+        "modules": [
+          "M6"
+        ],
+        "agents": [
+          "orchestrator",
+          "trust",
+          "privacy",
+          "scribe"
+        ],
+        "preset": {
+          "targets": [
+            "vllm"
+          ],
+          "burst": 100
+        }
+      },
+      {
+        "id": "UC-08",
+        "title": "Continuous production assurance",
+        "prio": "P3",
+        "release": "v1.0 Enterprise",
+        "actor": "AI platform, model risk",
+        "trigger": "Model is live; inputs, traffic shape or upstream data drift over time.",
+        "flow": [
+          "Sample live traffic (privacy-filtered) into shadow evaluation",
+          "Re-run burst tests on schedule",
+          "Alert when quality or CAOR crosses thresholds",
+          "Trigger re-certification"
+        ],
+        "outputs": "Drift alerts, monthly assurance report, re-certification triggers.",
+        "value": "Assurance continues after launch instead of ending at go-live.",
+        "modules": [
+          "M2",
+          "M3",
+          "M7"
+        ],
+        "agents": [
+          "orchestrator",
+          "privacy",
+          "drift",
+          "judge",
+          "traffic",
+          "gate",
+          "scribe"
+        ],
+        "preset": {
+          "targets": [
+            "vllm",
+            "sglang"
+          ],
+          "burst": 140
+        }
+      }
+    ],
+    "metrics": [
+      {
+        "family": "Quality",
+        "name": "Quality pass rate",
+        "def": "Share of responses scoring at or above threshold Q on the suite rubric (exact, semantic or judge-based)"
+      },
+      {
+        "family": "Quality",
+        "name": "Judge agreement",
+        "def": "Agreement between LLM judge and human labels on a calibration subset; low agreement blocks judge-only scoring"
+      },
+      {
+        "family": "Quality",
+        "name": "Faithfulness (RAG)",
+        "def": "Share of claims in the answer supported by retrieved context"
+      },
+      {
+        "family": "Latency",
+        "name": "TTFT, ITL, E2E",
+        "def": "Time to first token, inter-token latency, end-to-end latency; reported at p50 / p95 / p99"
+      },
+      {
+        "family": "Latency",
+        "name": "Timeout rate",
+        "def": "Share of requests exceeding the SLO deadline or client timeout"
+      },
+      {
+        "family": "Resilience",
+        "name": "Goodput",
+        "def": "Responses per second that meet both quality Q and the latency SLO"
+      },
+      {
+        "family": "Resilience",
+        "name": "Recovery time",
+        "def": "Time after a burst ends until p95 latency returns within X% of the steady baseline"
+      },
+      {
+        "family": "Resilience",
+        "name": "Queue drain time",
+        "def": "Time for the pending request queue to return to its steady level"
+      },
+      {
+        "family": "Resilience",
+        "name": "Retry amplification",
+        "def": "Total requests sent divided by unique requests (captures client retry storms)"
+      },
+      {
+        "family": "Agent",
+        "name": "Tool-call accuracy",
+        "def": "Correct tool and valid arguments, against scenario expectations"
+      },
+      {
+        "family": "Agent",
+        "name": "Schema validity",
+        "def": "Share of outputs that parse and validate against the declared JSON schema"
+      },
+      {
+        "family": "Agent",
+        "name": "pass^k",
+        "def": "Probability that a scenario succeeds in all k repeated runs (consistency, not lucky success)"
+      },
+      {
+        "family": "Agent",
+        "name": "Task completion",
+        "def": "Scenario goal reached within the step and cost budget"
+      },
+      {
+        "family": "Cost & value",
+        "name": "CAOR",
+        "def": "(GPU time x rate + API spend + billable retries + capacity held during recovery) / acceptable on-time responses"
+      },
+      {
+        "family": "Cost & value",
+        "name": "ROI dimensions",
+        "def": "Efficiency, quality, human productivity, customer and revenue impact, risk and governance"
+      },
+      {
+        "family": "Trust",
+        "name": "Error detection rate",
+        "def": "Share of seeded wrong answers that reviewers reject"
+      },
+      {
+        "family": "Trust",
+        "name": "False approval rate",
+        "def": "Share of wrong answers approved; the key Stage-1 risk indicator"
+      }
+    ],
+    "fr": [
+      {
+        "id": "FR-01",
+        "prio": "P1",
+        "mod": "M1",
+        "text": "Register targets through an adapter: OpenAI-compatible HTTP (vLLM, SGLang, Ollama), native Ollama API, cloud APIs and custom HTTP endpoints"
+      },
+      {
+        "id": "FR-02",
+        "prio": "P1",
+        "mod": "M1",
+        "text": "Capture per-request timings (send, first token, each token, end), token counts, HTTP status, retries"
+      },
+      {
+        "id": "FR-03",
+        "prio": "P1",
+        "mod": "M2",
+        "text": "Create, version and hash evaluation suites and datasets; import from CSV, JSONL and Hugging Face datasets"
+      },
+      {
+        "id": "FR-04",
+        "prio": "P1",
+        "mod": "M2",
+        "text": "Scorers: exact match, regex, numeric tolerance, semantic similarity, rubric LLM-as-judge, JSON schema"
+      },
+      {
+        "id": "FR-05",
+        "prio": "P1",
+        "mod": "M3",
+        "text": "Replay a request set in steady mode and burst mode with configurable rate, burst size, burst count and client retry policy"
+      },
+      {
+        "id": "FR-06",
+        "prio": "P1",
+        "mod": "M3",
+        "text": "Compute goodput, recovery time, queue drain, timeout rate, retry amplification and CAOR"
+      },
+      {
+        "id": "FR-07",
+        "prio": "P1",
+        "mod": "M5",
+        "text": "Cost profiles: GPU type and hourly rate, replicas, idle/held capacity, API per-token prices"
+      },
+      {
+        "id": "FR-08",
+        "prio": "P1",
+        "mod": "M3",
+        "text": "Side-by-side comparison across targets and runs, with statistical confidence intervals"
+      },
+      {
+        "id": "FR-09",
+        "prio": "P1",
+        "mod": "M7",
+        "text": "Generate PDF and HTML evidence reports"
+      },
+      {
+        "id": "FR-10",
+        "prio": "P1",
+        "mod": "M1",
+        "text": "CLI and Python SDK; suites defined as code (YAML / Python)"
+      },
+      {
+        "id": "FR-11",
+        "prio": "P2",
+        "mod": "M4",
+        "text": "Agent harness: tool mocks, multi-turn scripts, repeat-k runs, failure taxonomy"
+      },
+      {
+        "id": "FR-12",
+        "prio": "P2",
+        "mod": "M2",
+        "text": "RAG scorers: faithfulness, context precision and recall, answer relevance"
+      },
+      {
+        "id": "FR-13",
+        "prio": "P2",
+        "mod": "M7",
+        "text": "Policy engine: thresholds and release rules per application; CI/CD integration with exit codes and PR comments"
+      },
+      {
+        "id": "FR-14",
+        "prio": "P2",
+        "mod": "M3",
+        "text": "Collect engine telemetry (Prometheus endpoints, GPU metrics via DCGM) alongside client metrics"
+      },
+      {
+        "id": "FR-15",
+        "prio": "P2",
+        "mod": "M7",
+        "text": "Evidence vault: immutable run records, signed report hashes, lineage (model, engine version, config, dataset hash)"
+      },
+      {
+        "id": "FR-16",
+        "prio": "P3",
+        "mod": "M6",
+        "text": "Human review studio: blind queues, seeded-error drills, inter-rater agreement, maturity scoring"
+      },
+      {
+        "id": "FR-17",
+        "prio": "P3",
+        "mod": "M5",
+        "text": "ROI ledger linking measured metrics to the five value dimensions"
+      },
+      {
+        "id": "FR-18",
+        "prio": "P3",
+        "mod": "M2",
+        "text": "Shadow evaluation of sampled production traffic with PII redaction; scheduled re-runs and alerts"
+      },
+      {
+        "id": "FR-19",
+        "prio": "P3",
+        "mod": "M7",
+        "text": "Multi-tenant workspaces, RBAC, SSO"
+      }
+    ],
+    "nfr": [
+      {
+        "area": "Measurement accuracy",
+        "req": "Load generator must not be the bottleneck; open-loop (arrival-rate) generation so slow servers cannot throttle the test",
+        "target": "Client overhead < 2 ms per request"
+      },
+      {
+        "area": "Reproducibility",
+        "req": "Fixed seeds, recorded request traces, pinned engine versions and configs",
+        "target": "Re-run within declared tolerance (< 5%)"
+      },
+      {
+        "area": "Scalability",
+        "req": "Horizontal worker scale-out",
+        "target": "MVP 500 concurrent streams / node; Enterprise 10,000+"
+      },
+      {
+        "area": "Security",
+        "req": "Self-hosted by default; no customer data leaves the environment; secrets in a vault; encrypted storage; tenant isolation",
+        "target": "Pass enterprise security review"
+      },
+      {
+        "area": "Privacy",
+        "req": "PII detection and redaction before any data is stored or sent to an external judge model",
+        "target": "0 unredacted PII in stored traces"
+      },
+      {
+        "area": "Auditability",
+        "req": "Append-only run log; report hash and signature; full lineage on every number shown",
+        "target": "100% of reported metrics traceable"
+      },
+      {
+        "area": "Extensibility",
+        "req": "Plug-in interfaces for adapters, scorers and cost models; documented SDK",
+        "target": "New adapter in < 2 days"
+      },
+      {
+        "area": "Usability",
+        "req": "Bundled sample suites and guided setup",
+        "target": "First comparison < 30 minutes from install"
+      },
+      {
+        "area": "Availability",
+        "req": "Resumable runs after worker failure",
+        "target": "Control plane 99.5% (self-hosted)"
+      }
+    ],
+    "layers": [
+      {
+        "id": "L1",
+        "name": "Experience Layer",
+        "color": "#2563eb",
+        "bg": "#eaf1fe",
+        "components": [
+          {
+            "name": "Web Console",
+            "short": "React / Next.js",
+            "desc": "Run builder, dashboards, comparisons, evidence browser.",
+            "impl": "Next.js (React, TypeScript), Tailwind, Apache ECharts"
+          },
+          {
+            "name": "CLI",
+            "short": "pravia run ...",
+            "desc": "Run suites from terminal and CI; exit codes for gates.",
+            "impl": "Python Typer CLI"
+          },
+          {
+            "name": "Python SDK",
+            "short": "suites-as-code",
+            "desc": "Define suites, scorers, adapters and cost models in code.",
+            "impl": "Python package, Pydantic models"
+          },
+          {
+            "name": "CI/CD Gate",
+            "short": "GitHub / GitLab / Jenkins",
+            "desc": "Runs the suite on PRs and posts pass/fail with diffs.",
+            "impl": "GitHub Actions / GitLab CI plug-in"
+          },
+          {
+            "name": "Report Portal",
+            "short": "PDF / HTML evidence",
+            "desc": "Browse and download signed evidence packs.",
+            "impl": "Jinja2 + WeasyPrint"
+          }
+        ]
+      },
+      {
+        "id": "L2",
+        "name": "Control Plane",
+        "color": "#0f1b33",
+        "bg": "#eef2f6",
+        "components": [
+          {
+            "name": "API Gateway / Auth",
+            "short": "OIDC, RBAC, tenants",
+            "desc": "Single entry for UI, CLI, SDK and CI; auth, tenancy, rate limits.",
+            "impl": "FastAPI behind an ingress; OIDC via Keycloak"
+          },
+          {
+            "name": "Suite & Dataset Registry",
+            "short": "versioned + hashed",
+            "desc": "Versioned suites, datasets, rubrics, request traces; content hashes.",
+            "impl": "PostgreSQL metadata + object store blobs"
+          },
+          {
+            "name": "Run Orchestrator",
+            "short": "DAG of eval jobs",
+            "desc": "Turns a run spec into a DAG: warm-up, steady, burst, cool-down, scoring, report.",
+            "impl": "Ray (MVP) -> Temporal (durable workflows)"
+          },
+          {
+            "name": "Policy & Gate Engine",
+            "short": "thresholds, SLOs",
+            "desc": "Evaluate thresholds; return pass/fail with reasons.",
+            "impl": "Rules in YAML; Open Policy Agent optional"
+          },
+          {
+            "name": "Cost Model Service",
+            "short": "GPU $/hr, API $/token",
+            "desc": "Compute CAOR and cost curves from metrics and price profiles.",
+            "impl": "Python service; versioned price tables"
+          }
+        ]
+      },
+      {
+        "id": "L3",
+        "name": "Execution Plane",
+        "color": "#0f9488",
+        "bg": "#e6f6f4",
+        "components": [
+          {
+            "name": "Quality Evaluator",
+            "short": "golden sets, judge",
+            "desc": "Deterministic and judge-based scoring; judge calibration; RAG faithfulness; hallucination probes.",
+            "impl": "Built-in scorers + DeepEval / Ragas wrappers"
+          },
+          {
+            "name": "Load & Burst Generator",
+            "short": "steady vs burst replay",
+            "desc": "Open-loop async request generator; streaming token timing; retry policy simulation.",
+            "impl": "Python asyncio + httpx/aiohttp, or Go for very high rates"
+          },
+          {
+            "name": "Agent Harness",
+            "short": "tool mocks, pass^k",
+            "desc": "Tool mocks, scenario runner, repeat-k, failure taxonomy.",
+            "impl": "Sandboxed containers; JSON Schema / Pydantic validation"
+          },
+          {
+            "name": "Human Review Studio",
+            "short": "drills, calibration",
+            "desc": "Blind review queues, seeded-error drills, reviewer calibration, trust maturity score.",
+            "impl": "Next.js UI + Postgres queues"
+          }
+        ]
+      },
+      {
+        "id": "L4",
+        "name": "Target Systems Under Test (via Adapter SDK)",
+        "color": "#d97706",
+        "bg": "#fdf3e2",
+        "components": [
+          {
+            "name": "Ollama",
+            "short": "local / edge",
+            "desc": "Local model runner for prototyping and private experiments.",
+            "impl": "Native API + OpenAI-compatible endpoint"
+          },
+          {
+            "name": "vLLM",
+            "short": "high concurrency",
+            "desc": "High-throughput serving with PagedAttention and continuous batching.",
+            "impl": "OpenAI-compatible server; Prometheus /metrics"
+          },
+          {
+            "name": "SGLang",
+            "short": "agentic, prefix cache",
+            "desc": "RadixAttention prefix reuse, fast constrained decoding, multi-turn scheduling.",
+            "impl": "OpenAI-compatible server; Prometheus metrics"
+          },
+          {
+            "name": "TensorRT-LLM / llama.cpp / TGI",
+            "short": "additional engines",
+            "desc": "Post-MVP targets covered largely by the OpenAI-compatible base adapter.",
+            "impl": "Adapter plug-ins"
+          },
+          {
+            "name": "Cloud APIs",
+            "short": "OpenAI, Anthropic, Bedrock, Azure, Vertex",
+            "desc": "Managed model APIs for comparison and procurement.",
+            "impl": "Provider adapters with per-token cost profiles"
+          },
+          {
+            "name": "Customer Apps",
+            "short": "RAG / agent endpoints",
+            "desc": "End-to-end testing of customer RAG and agent applications.",
+            "impl": "Custom HTTP adapter"
+          }
+        ]
+      },
+      {
+        "id": "L5",
+        "name": "Data, Observability & Evidence",
+        "color": "#7c3aed",
+        "bg": "#f2ecfd",
+        "components": [
+          {
+            "name": "PostgreSQL",
+            "short": "runs, suites, users",
+            "desc": "Metadata for runs, suites, tenants and users.",
+            "impl": "PostgreSQL"
+          },
+          {
+            "name": "ClickHouse",
+            "short": "per-request metrics",
+            "desc": "Billions of per-request rows; fast aggregates.",
+            "impl": "ClickHouse (TimescaleDB / DuckDB for small installs)"
+          },
+          {
+            "name": "Object Store",
+            "short": "S3 / MinIO artifacts",
+            "desc": "Datasets, traces, reports and artifacts.",
+            "impl": "MinIO / Amazon S3"
+          },
+          {
+            "name": "Telemetry",
+            "short": "Prometheus + DCGM",
+            "desc": "Engine and GPU metrics aligned to run timelines.",
+            "impl": "Prometheus, NVIDIA DCGM exporter, OpenTelemetry, Grafana"
+          },
+          {
+            "name": "Evidence Vault",
+            "short": "hashed + signed",
+            "desc": "Immutable run records and signed reports.",
+            "impl": "Object lock + SHA-256 + Sigstore/cosign"
+          }
+        ]
+      }
+    ],
+    "runFlow": [
+      {
+        "n": "1",
+        "name": "Define",
+        "d": "Use case, SLOs, quality bar Q"
+      },
+      {
+        "n": "2",
+        "name": "Connect",
+        "d": "Engine adapter + cost profile"
+      },
+      {
+        "n": "3",
+        "name": "Baseline",
+        "d": "Steady-rate replay"
+      },
+      {
+        "n": "4",
+        "name": "Stress",
+        "d": "Burst replay, same prompts"
+      },
+      {
+        "n": "5",
+        "name": "Score",
+        "d": "Quality, agent, latency, cost"
+      },
+      {
+        "n": "6",
+        "name": "Decide",
+        "d": "Gate / ROI / evidence pack"
+      }
+    ],
+    "deployments": [
+      {
+        "name": "Lab (single node)",
+        "foot": "Docker Compose: API, worker, Postgres, ClickHouse, MinIO, Grafana; targets on the same or a nearby GPU box",
+        "use": "MVP, PoCs, engine bake-offs"
+      },
+      {
+        "name": "Team (Kubernetes)",
+        "foot": "Helm chart; horizontal workers; external Postgres and object store; SSO",
+        "use": "CI/CD gates, multiple applications"
+      },
+      {
+        "name": "Enterprise / air-gapped",
+        "foot": "Offline images, local judge models served on vLLM or SGLang, no outbound calls",
+        "use": "Regulated industries, data residency"
+      },
+      {
+        "name": "SaaS (later)",
+        "foot": "Managed control plane; customer-side execution agents reach private targets",
+        "use": "Mid-market customers without platform teams"
+      }
+    ],
+    "engines": [
+      {
+        "key": "ollama",
+        "name": "Ollama",
+        "what": "Simple local model runner for laptops, workstations and edge",
+        "tech": "Packaged quantised models (GGUF via llama.cpp); easy model pulls",
+        "fit": "Prototyping, private local experiments, developer machines",
+        "tests": "Quality and consistency of local or quantised models; baseline accuracy before scale-up",
+        "adapter": "Native API + OpenAI-compatible endpoint"
+      },
+      {
+        "key": "vllm",
+        "name": "vLLM",
+        "what": "High-throughput open-source serving engine; common default for production self-hosting",
+        "tech": "PagedAttention for KV-cache memory, continuous batching, prefix caching, tensor parallelism",
+        "fit": "Many concurrent users of the same model: chat, RAG endpoints, copilots",
+        "tests": "Throughput and tail latency under concurrency; burst recovery; GPU utilisation; CAOR",
+        "adapter": "OpenAI-compatible server; Prometheus /metrics"
+      },
+      {
+        "key": "sglang",
+        "name": "SGLang",
+        "what": "High-performance serving engine focused on structured and multi-call (agentic) workloads",
+        "tech": "RadixAttention prefix reuse across requests, fast constrained (JSON / regex) decoding, efficient multi-turn scheduling",
+        "fit": "Agents, multi-turn conversations, shared long system prompts, structured output",
+        "tests": "Tool-call and schema reliability, context retention, prefix-cache behaviour after bursts",
+        "adapter": "OpenAI-compatible server; Prometheus metrics"
+      }
+    ],
+    "whyAgnostic": [
+      "Changing engine, quantisation, batch size or caching can change outputs. Quality must be re-measured, not assumed.",
+      "Prefix caching speeds up shared prompts but can behave unexpectedly after traffic bursts; the Load & Burst Lab is designed to catch this.",
+      "A single suite run across all engines (and cloud APIs) turns engine choice from opinion into evidence."
+    ],
+    "fairProtocol": [
+      "Same model weights, same precision or quantisation, same max context, same sampling parameters (temperature 0 for accuracy runs).",
+      "Warm-up phase excluded from metrics; identical request trace and arrival schedule for each target.",
+      "Engine versions and launch flags recorded in the run lineage; hardware recorded (GPU type, count, driver).",
+      "At least three repeats per configuration; results reported with confidence intervals."
+    ],
+    "stack": [
+      {
+        "layer": "Inference targets",
+        "rec": "Ollama, vLLM, SGLang",
+        "alt": "TensorRT-LLM, llama.cpp, TGI, cloud APIs",
+        "grp": "Targets"
+      },
+      {
+        "layer": "Models for testing",
+        "rec": "Open-weight 7B-14B instruct models (Llama, Qwen, Mistral, Gemma families)",
+        "alt": "Quantised variants (AWQ, GPTQ, GGUF)",
+        "grp": "Targets"
+      },
+      {
+        "layer": "Backend API",
+        "rec": "Python 3.11+, FastAPI, Pydantic v2",
+        "alt": "Litestar",
+        "grp": "Backend"
+      },
+      {
+        "layer": "Orchestration",
+        "rec": "Ray (MVP) -> Temporal (durable workflows)",
+        "alt": "Celery + Redis",
+        "grp": "Backend"
+      },
+      {
+        "layer": "Load generation",
+        "rec": "Custom asyncio + httpx open-loop generator",
+        "alt": "Locust, k6; vLLM benchmark scripts and GuideLLM as reference baselines",
+        "grp": "Evaluation"
+      },
+      {
+        "layer": "Quality scoring",
+        "rec": "Built-in scorers; DeepEval; Ragas (RAG)",
+        "alt": "promptfoo, lm-evaluation-harness, Inspect AI",
+        "grp": "Evaluation"
+      },
+      {
+        "layer": "LLM-as-judge",
+        "rec": "Local judge on vLLM / SGLang (air-gap safe) or a frontier API",
+        "alt": "Calibrate against human labels before trusting",
+        "grp": "Evaluation"
+      },
+      {
+        "layer": "Embeddings (semantic match)",
+        "rec": "sentence-transformers / BGE / E5",
+        "alt": "Hosted embedding APIs",
+        "grp": "Evaluation"
+      },
+      {
+        "layer": "Agent harness",
+        "rec": "Docker sandboxes, JSON Schema, Pydantic",
+        "alt": "LangGraph or custom scenario runner",
+        "grp": "Evaluation"
+      },
+      {
+        "layer": "Metadata DB",
+        "rec": "PostgreSQL",
+        "alt": "-",
+        "grp": "Data"
+      },
+      {
+        "layer": "Metrics store",
+        "rec": "ClickHouse",
+        "alt": "TimescaleDB (small installs), DuckDB (local CLI mode)",
+        "grp": "Data"
+      },
+      {
+        "layer": "Object store",
+        "rec": "MinIO (self-hosted) / Amazon S3",
+        "alt": "Azure Blob, GCS",
+        "grp": "Data"
+      },
+      {
+        "layer": "Telemetry",
+        "rec": "Prometheus, NVIDIA DCGM exporter, OpenTelemetry, Grafana",
+        "alt": "Datadog / New Relic integrations later",
+        "grp": "Observability"
+      },
+      {
+        "layer": "Frontend",
+        "rec": "Next.js (React, TypeScript), Tailwind, Apache ECharts",
+        "alt": "Streamlit for an internal MVP console",
+        "grp": "Experience"
+      },
+      {
+        "layer": "Reporting",
+        "rec": "Jinja2 + WeasyPrint (PDF), HTML reports",
+        "alt": "ReportLab",
+        "grp": "Experience"
+      },
+      {
+        "layer": "Security",
+        "rec": "Keycloak (OIDC/SSO), HashiCorp Vault, Microsoft Presidio (PII)",
+        "alt": "Cloud IAM and KMS",
+        "grp": "Security"
+      },
+      {
+        "layer": "Evidence signing",
+        "rec": "SHA-256 hashes + Sigstore / cosign",
+        "alt": "Internal PKI",
+        "grp": "Security"
+      },
+      {
+        "layer": "Packaging & infra",
+        "rec": "Docker, Docker Compose, Kubernetes, Helm, NVIDIA GPU Operator",
+        "alt": "Terraform for cloud GPU environments",
+        "grp": "Infra"
+      },
+      {
+        "layer": "CI/CD",
+        "rec": "GitHub Actions / GitLab CI plug-in",
+        "alt": "Jenkins, Azure DevOps",
+        "grp": "Infra"
+      },
+      {
+        "layer": "Hardware (MVP)",
+        "rec": "1-2 GPUs with 24-48 GB VRAM (e.g. L4, A10G, L40S) on-prem or cloud spot",
+        "alt": "Laptop + Ollama for early development",
+        "grp": "Infra"
+      }
+    ],
+    "team": [
+      {
+        "role": "Product architect / owner",
+        "fte": "0.5-1",
+        "focus": "Metric definitions, suite design, architecture, customer validation"
+      },
+      {
+        "role": "Backend / performance engineer",
+        "fte": "1",
+        "focus": "Load generator, adapters, orchestrator, metrics pipeline"
+      },
+      {
+        "role": "ML / evaluation engineer",
+        "fte": "1",
+        "focus": "Scorers, judge calibration, agent harness, golden datasets"
+      },
+      {
+        "role": "Full-stack engineer",
+        "fte": "0.5-1",
+        "focus": "Console, reports, CLI/SDK ergonomics"
+      },
+      {
+        "role": "DevOps (shared)",
+        "fte": "0.25",
+        "focus": "GPU environment, Helm chart, CI"
+      }
+    ],
+    "phases": [
+      {
+        "id": "P0",
+        "name": "Phase 0 - Foundations",
+        "weeks": "0-2",
+        "start": 0,
+        "end": 2,
+        "color": "#0f1b33",
+        "release": "-",
+        "deliverables": "Metric spec, run-spec schema, 3 sample suites (Q&A, RAG, JSON extraction), GPU box with vLLM, SGLang and Ollama running",
+        "exit": "Same model served on all three engines; spec reviewed",
+        "tasks": [
+          {
+            "n": "Metric spec + golden datasets",
+            "s": 0,
+            "e": 2
+          }
+        ]
+      },
+      {
+        "id": "P1",
+        "name": "Phase 1 - MVP (Lab Edition)",
+        "weeks": "2-10",
+        "start": 2,
+        "end": 10,
+        "color": "#0f9488",
+        "release": "v0.1 Lab",
+        "deliverables": "OpenAI-compatible + Ollama adapters; open-loop steady and burst replay; quality scorers; CAOR; CLI; basic console; PDF report",
+        "exit": "UC-01 and UC-02 run end-to-end; repeat runs within 5% variance",
+        "tasks": [
+          {
+            "n": "Adapters: OpenAI-compat, Ollama, vLLM",
+            "s": 2,
+            "e": 5
+          },
+          {
+            "n": "Steady vs burst replay + CAOR",
+            "s": 4,
+            "e": 9
+          },
+          {
+            "n": "Quality evaluator + PDF report",
+            "s": 5,
+            "e": 10
+          }
+        ]
+      },
+      {
+        "id": "P2",
+        "name": "Phase 2 - Pro (Agents + Gates)",
+        "weeks": "10-18",
+        "start": 10,
+        "end": 18,
+        "color": "#2563eb",
+        "release": "v0.5 Pro",
+        "deliverables": "SGLang telemetry, agent harness, RAG scorers, policy engine, CI/CD plug-in, evidence vault, Next.js console",
+        "exit": "UC-03, UC-04, UC-05 run end-to-end; 2 design partners using it",
+        "tasks": [
+          {
+            "n": "SGLang adapter + agent harness",
+            "s": 10,
+            "e": 15
+          },
+          {
+            "n": "CI/CD gate + evidence vault",
+            "s": 13,
+            "e": 18
+          }
+        ]
+      },
+      {
+        "id": "P3",
+        "name": "Phase 3 - Enterprise",
+        "weeks": "18-26",
+        "start": 18,
+        "end": 26,
+        "color": "#7c3aed",
+        "release": "v1.0 Enterprise",
+        "deliverables": "ROI ledger, human review and trust studio, shadow evaluation, multi-tenancy, RBAC, SSO, Helm chart, air-gap bundle",
+        "exit": "UC-06, UC-07, UC-08 run; security review passed",
+        "tasks": [
+          {
+            "n": "ROI ledger + human review studio",
+            "s": 18,
+            "e": 23
+          },
+          {
+            "n": "Multi-tenant, RBAC, prod shadow eval",
+            "s": 21,
+            "e": 26
+          }
+        ]
+      },
+      {
+        "id": "P4",
+        "name": "Phase 4 - Scale / Ecosystem",
+        "weeks": "26+",
+        "start": 26,
+        "end": 30,
+        "color": "#d97706",
+        "release": "v1.x Ecosystem",
+        "deliverables": "SaaS control plane, domain suite library (banking, insurance, healthcare, retail), certification programme, partner adapters",
+        "exit": "First paid customers; suite library adoption",
+        "tasks": []
+      }
+    ],
+    "buildOrder": [
+      {
+        "w": "Weeks 2-3",
+        "t": "Request trace format and open-loop generator with streaming token timing; validate against a known engine benchmark."
+      },
+      {
+        "w": "Weeks 4-5",
+        "t": "Adapters for OpenAI-compatible servers and Ollama; per-request storage in ClickHouse (or DuckDB locally)."
+      },
+      {
+        "w": "Weeks 5-7",
+        "t": "Burst mode, retry simulation, recovery and queue-drain detection; cost profiles and CAOR."
+      },
+      {
+        "w": "Weeks 6-8",
+        "t": "Quality scorers and judge calibration on a 100-item human-labelled subset."
+      },
+      {
+        "w": "Weeks 8-10",
+        "t": "Comparison view, PDF evidence report, CLI polish, documentation, internal demo."
+      }
+    ],
+    "releases": [
+      {
+        "name": "v0.1 Lab",
+        "week": "Week 10",
+        "cap": "Engine bake-off and peak-traffic pricing with CAOR and PDF evidence",
+        "ucs": [
+          "UC-01",
+          "UC-02"
+        ],
+        "color": "#0f9488"
+      },
+      {
+        "name": "v0.5 Pro",
+        "week": "Week 18",
+        "cap": "Agent reliability, RAG scoring, CI/CD release gates, evidence vault",
+        "ucs": [
+          "UC-03",
+          "UC-04",
+          "UC-05"
+        ],
+        "color": "#2563eb"
+      },
+      {
+        "name": "v1.0 Enterprise",
+        "week": "Week 26",
+        "cap": "ROI ledger, trust studio, production shadow evaluation, SSO/RBAC, air-gap",
+        "ucs": [
+          "UC-06",
+          "UC-07",
+          "UC-08"
+        ],
+        "color": "#7c3aed"
+      },
+      {
+        "name": "v1.x Ecosystem",
+        "week": "Week 30+",
+        "cap": "SaaS, industry suite library, certification, marketplace adapters",
+        "ucs": [
+          "All, at scale"
+        ],
+        "color": "#d97706"
+      }
+    ],
+    "packaging": [
+      {
+        "name": "Open core",
+        "t": "CLI, adapters and basic scorers open source to drive adoption; console, vault, trust studio and ROI ledger commercial."
+      },
+      {
+        "name": "Assessment service",
+        "t": "Fixed-scope 'AI readiness and peak-cost assessment' delivered with the platform, leading to subscriptions."
+      },
+      {
+        "name": "Certification",
+        "t": "Signed PRAVIA evidence packs as an internal or third-party release standard."
+      }
+    ],
+    "risks": [
+      {
+        "risk": "Crowded market (evaluation, observability and benchmarking tools already exist)",
+        "impact": "High",
+        "likelihood": "High",
+        "mit": "Differentiate on the combined quality x latency x cost metric (CAOR), burst resilience, and governance-grade evidence; integrate with existing tools instead of replacing them"
+      },
+      {
+        "risk": "Load generator skews results",
+        "impact": "High",
+        "likelihood": "Medium",
+        "mit": "Open-loop design, self-benchmark the client, publish methodology, compare against reference engine benchmarks"
+      },
+      {
+        "risk": "LLM-as-judge is biased or unstable",
+        "impact": "High",
+        "likelihood": "Medium",
+        "mit": "Mandatory calibration against human labels; report agreement; deterministic scorers where possible"
+      },
+      {
+        "risk": "Limited GPU budget",
+        "impact": "Medium",
+        "likelihood": "High",
+        "mit": "Use 7B-14B models, spot instances, scheduled runs; Ollama for development"
+      },
+      {
+        "risk": "Engines evolve quickly (APIs, metric names)",
+        "impact": "Medium",
+        "likelihood": "High",
+        "mit": "Thin adapters, version pinning, contract tests per engine release"
+      },
+      {
+        "risk": "Customer data sensitivity",
+        "impact": "High",
+        "likelihood": "Medium",
+        "mit": "Self-hosted first, PII redaction, local judge models, no outbound calls in air-gap mode"
+      },
+      {
+        "risk": "Product name close to existing evaluation vendors",
+        "impact": "Medium",
+        "likelihood": "Medium",
+        "mit": "Run a trademark and naming check before external launch"
+      },
+      {
+        "risk": "Scope creep across eight use cases",
+        "impact": "Medium",
+        "likelihood": "Medium",
+        "mit": "Strict phase gates; MVP limited to UC-01 and UC-02"
+      }
+    ],
+    "success": [
+      "Time to first engine comparison under 30 minutes from install.",
+      "Repeat-run variance under 5% on core latency and quality metrics.",
+      "At least one documented case where CAOR changed an engine, model or capacity decision.",
+      "Two design partners using the CI/CD gate on live applications by v0.5.",
+      "Judge-human agreement at or above an agreed threshold (e.g. Cohen's kappa 0.7) before judge-only scoring is allowed."
+    ],
+    "nextSteps": [
+      "Freeze the metric definitions and the run-spec schema.",
+      "Provision one GPU node and serve the same open-weight model on Ollama, vLLM and SGLang.",
+      "Build three sample suites with 100-200 items each and a 100-item human-labelled calibration set.",
+      "Prototype the open-loop steady and burst replayer and validate it against an engine's own benchmark tool.",
+      "Pick two internal or friendly design-partner applications for UC-01 and UC-02."
+    ],
+    "agents": [
+      {
+        "id": "orchestrator",
+        "name": "Run Orchestrator Agent",
+        "icon": "&#127899;",
+        "layer": "Control Plane",
+        "phase": "P1",
+        "role": "Plans the run as a DAG (warm-up, steady, burst, cool-down, scoring, report), dispatches work to other agents, retries failed steps and resumes interrupted runs.",
+        "inputs": "Run Spec",
+        "outputs": "Run plan, step status, run ID",
+        "tools": "Ray / Temporal, Suite Registry API"
+      },
+      {
+        "id": "suite",
+        "name": "Suite Designer Agent",
+        "icon": "&#128221;",
+        "layer": "Control Plane",
+        "phase": "P1",
+        "role": "Builds or curates the evaluation suite for a use case: selects golden items, rubrics, schemas and agent scenarios; hashes and versions the suite.",
+        "inputs": "Use case, dataset items",
+        "outputs": "Versioned suite + dataset hash",
+        "tools": "Registry, dataset importers (CSV/JSONL/HF)"
+      },
+      {
+        "id": "connector",
+        "name": "Connector Agent",
+        "icon": "&#128268;",
+        "layer": "Execution Plane",
+        "phase": "P1",
+        "role": "Registers targets via the Adapter SDK, probes health, detects engine type and version, verifies model and sampling parity for fair comparison.",
+        "inputs": "Target Registration",
+        "outputs": "Validated target, lineage record",
+        "tools": "Adapter SDK, OpenAI-compatible client"
+      },
+      {
+        "id": "traffic",
+        "name": "Load & Burst Agent",
+        "icon": "&#9889;",
+        "layer": "Execution Plane",
+        "phase": "P1",
+        "role": "Generates open-loop steady and burst replays of the same request trace, simulates client retry policies and records per-request timings.",
+        "inputs": "Request trace, load profile",
+        "outputs": "Per-request timing records",
+        "tools": "asyncio + httpx generator"
+      },
+      {
+        "id": "judge",
+        "name": "Quality Judge Agent",
+        "icon": "&#9989;",
+        "layer": "Execution Plane",
+        "phase": "P1",
+        "role": "Scores every response with deterministic scorers and a calibrated LLM judge; reports judge-human agreement and blocks judge-only scoring when agreement is low.",
+        "inputs": "Responses, rubric, golden answers",
+        "outputs": "Per-item scores, quality pass rate",
+        "tools": "DeepEval, Ragas, embedding models, local judge"
+      },
+      {
+        "id": "telemetry",
+        "name": "Telemetry Agent",
+        "icon": "&#128225;",
+        "layer": "Data & Observability",
+        "phase": "P2",
+        "role": "Scrapes engine metrics (queue length, KV-cache usage) and GPU metrics, aligns them to the run timeline.",
+        "inputs": "Prometheus endpoints",
+        "outputs": "Aligned telemetry series",
+        "tools": "Prometheus, DCGM exporter, OpenTelemetry"
+      },
+      {
+        "id": "agenttest",
+        "name": "Agent Reliability Tester",
+        "icon": "&#129302;",
+        "layer": "Execution Plane",
+        "phase": "P2",
+        "role": "Runs multi-turn scenarios with sandboxed tool mocks k times; checks tool choice, arguments, schema validity, context retention and unsafe actions.",
+        "inputs": "Agent scenarios",
+        "outputs": "pass^k, failure taxonomy",
+        "tools": "Docker sandbox, JSON Schema, Pydantic"
+      },
+      {
+        "id": "cost",
+        "name": "Cost Analyst Agent",
+        "icon": "&#128176;",
+        "layer": "Control Plane",
+        "phase": "P1",
+        "role": "Applies GPU and API price profiles, includes retries and capacity held during recovery, computes CAOR and capacity curves.",
+        "inputs": "Metrics, cost profile",
+        "outputs": "CAOR, cost curve",
+        "tools": "Cost Model Service"
+      },
+      {
+        "id": "roi",
+        "name": "ROI Analyst Agent",
+        "icon": "&#128200;",
+        "layer": "Control Plane",
+        "phase": "P3",
+        "role": "Maps measured results to the five ROI dimensions and builds a business-case scorecard with confidence ranges.",
+        "inputs": "Run results, business baselines",
+        "outputs": "ROI scorecard",
+        "tools": "ROI Ledger"
+      },
+      {
+        "id": "gate",
+        "name": "Policy Gate Agent",
+        "icon": "&#128678;",
+        "layer": "Control Plane",
+        "phase": "P2",
+        "role": "Evaluates the run against policy thresholds and SLOs; returns pass/fail with reasons; posts results to CI/CD.",
+        "inputs": "Run results, policy",
+        "outputs": "Gate decision",
+        "tools": "Policy engine (YAML / OPA)"
+      },
+      {
+        "id": "privacy",
+        "name": "Privacy Guard Agent",
+        "icon": "&#128737;",
+        "layer": "Execution Plane",
+        "phase": "P2",
+        "role": "Detects and redacts PII before data is stored or sent to any external judge; enforces air-gap rules.",
+        "inputs": "Prompts, responses, traces",
+        "outputs": "Redacted records, privacy log",
+        "tools": "Microsoft Presidio"
+      },
+      {
+        "id": "trust",
+        "name": "Trust Calibration Agent",
+        "icon": "&#128101;",
+        "layer": "Execution Plane",
+        "phase": "P3",
+        "role": "Seeds known-wrong answers into blind review queues, measures detection and false-approval rates, assigns maturity stages.",
+        "inputs": "Review queues, reviewer actions",
+        "outputs": "Trust maturity score",
+        "tools": "Human Review Studio"
+      },
+      {
+        "id": "drift",
+        "name": "Drift Sentinel Agent",
+        "icon": "&#128301;",
+        "layer": "Execution Plane",
+        "phase": "P3",
+        "role": "Samples production traffic into shadow evaluation, schedules re-runs, alerts when quality or CAOR crosses thresholds.",
+        "inputs": "Sampled live traffic",
+        "outputs": "Drift alerts, re-certification triggers",
+        "tools": "Scheduler, Quality Evaluator"
+      },
+      {
+        "id": "scribe",
+        "name": "Evidence Scribe Agent",
+        "icon": "&#128274;",
+        "layer": "Data & Evidence",
+        "phase": "P1",
+        "role": "Compiles the evidence pack with full lineage, hashes and signs it, stores it in the vault and renders PDF/HTML.",
+        "inputs": "All run artifacts",
+        "outputs": "Signed evidence pack",
+        "tools": "Jinja2, WeasyPrint, SHA-256, cosign"
+      }
+    ],
+    "purposeSimple": "PRAVIA helps an organisation prove, with evidence, that its AI gives correct answers, stays fast on its busiest day, behaves reliably as an agent, and is worth what it costs - before go-live and every day after.",
+    "homeRequirements": {
+      "functional": [
+        {
+          "icon": "&#128268;",
+          "t": "Connect to any AI system",
+          "d": "Plug in Ollama, vLLM, SGLang, TensorRT-LLM, LMDeploy, Modular MAX or cloud APIs without changing the tests."
+        },
+        {
+          "icon": "&#9989;",
+          "t": "Check answer quality",
+          "d": "Score every answer against trusted reference answers, with an AI judge that is itself checked against humans."
+        },
+        {
+          "icon": "&#9889;",
+          "t": "Test the busiest day",
+          "d": "Replay the same questions evenly and in sudden bursts; measure slow-downs, failures and recovery."
+        },
+        {
+          "icon": "&#129302;",
+          "t": "Certify AI agents",
+          "d": "Confirm agents pick the right tools, fill forms correctly and behave the same way every time."
+        },
+        {
+          "icon": "&#128176;",
+          "t": "Show the real cost",
+          "d": "Cost per good, on-time answer (CAOR) for every option, so finance and IT agree on the numbers."
+        },
+        {
+          "icon": "&#128274;",
+          "t": "Keep audit-ready proof",
+          "d": "Signed evidence packs and pass/fail release gates for every AI change."
+        }
+      ],
+      "quality": [
+        {
+          "t": "Trustworthy measurement",
+          "d": "The test tool itself must never be the bottleneck."
+        },
+        {
+          "t": "Repeatable",
+          "d": "Same inputs give the same results within 5%."
+        },
+        {
+          "t": "Private by default",
+          "d": "Runs inside the customer's environment; personal data is masked."
+        },
+        {
+          "t": "Isolated tenants",
+          "d": "Each organisation sees only its own data, users and results."
+        },
+        {
+          "t": "Fast to start",
+          "d": "First engine comparison in under 30 minutes."
+        },
+        {
+          "t": "Scales up",
+          "d": "From one GPU box to 10,000+ concurrent test streams."
+        }
+      ]
+    },
+    "benefits": [
+      {
+        "who": "CFO / Finance",
+        "icon": "&#128181;",
+        "head": "Know the real price of a good AI answer",
+        "text": "See the cost per correct, on-time answer - including peak days, retries and idle capacity - instead of a misleading average.",
+        "gain": "Budget with confidence; avoid surprise bills"
+      },
+      {
+        "who": "CTO / Head of AI",
+        "icon": "&#127919;",
+        "head": "Choose engines and vendors on evidence",
+        "text": "Compare self-hosted engines and cloud APIs on your own workload, not on vendor benchmarks.",
+        "gain": "Right technology, right size, first time"
+      },
+      {
+        "who": "Risk & Compliance",
+        "icon": "&#9878;",
+        "head": "Audit-ready proof for every AI release",
+        "text": "Every decision has a signed evidence pack showing what was tested, how, and why it passed.",
+        "gain": "Faster approvals; defensible governance"
+      },
+      {
+        "who": "Business owners",
+        "icon": "&#128188;",
+        "head": "See AI value in business language",
+        "text": "Results mapped to efficiency, quality, productivity, customer and revenue impact, and risk.",
+        "gain": "Business cases that leadership believes"
+      },
+      {
+        "who": "Engineering teams",
+        "icon": "&#128187;",
+        "head": "Catch problems before customers do",
+        "text": "Automatic checks on every model, prompt or engine change; releases stop if quality drops.",
+        "gain": "Fewer incidents; faster, safer releases"
+      },
+      {
+        "who": "Employees using AI",
+        "icon": "&#128101;",
+        "head": "Learn when to trust AI",
+        "text": "Short drills show staff how to spot wrong AI answers and when to escalate.",
+        "gain": "Safer everyday use of AI"
+      }
+    ],
+    "plans": [
+      {
+        "id": "Lab",
+        "runs": 25,
+        "targets": 2,
+        "users": 5,
+        "price": "Free trial",
+        "priceNum": 0,
+        "features": "Engine bake-off, burst test, PDF evidence"
+      },
+      {
+        "id": "Pro",
+        "runs": 200,
+        "targets": 6,
+        "users": 25,
+        "price": "$2,500 / month (illustrative)",
+        "priceNum": 2500,
+        "features": "+ Agents, RAG scoring, CI/CD gates, evidence vault"
+      },
+      {
+        "id": "Enterprise",
+        "runs": 1000,
+        "targets": 12,
+        "users": 500,
+        "price": "$12,000 / month (illustrative)",
+        "priceNum": 12000,
+        "features": "+ SSO, ROI ledger, trust studio, shadow eval, air-gap"
+      }
+    ],
+    "isolationModels": [
+      {
+        "name": "Shared (row-level security)",
+        "d": "One database, every row tagged with tenant ID; enforced by PostgreSQL row-level security. Lowest cost."
+      },
+      {
+        "name": "Dedicated schema",
+        "d": "Separate database schema, storage bucket and Kubernetes namespace per tenant. Balanced isolation and cost."
+      },
+      {
+        "name": "Dedicated cluster (air-gapped)",
+        "d": "Separate cluster and local judge models; no outbound calls. For regulated industries."
+      }
+    ],
+    "roles": [
+      {
+        "role": "Tenant Admin",
+        "perms": [
+          "Manage users",
+          "Register targets",
+          "Run evaluations",
+          "Approve gates",
+          "View evidence",
+          "Billing view"
+        ]
+      },
+      {
+        "role": "AI Platform Engineer",
+        "perms": [
+          "Register targets",
+          "Run evaluations",
+          "View evidence"
+        ]
+      },
+      {
+        "role": "Model Risk / Auditor",
+        "perms": [
+          "View evidence",
+          "Approve gates",
+          "Export reports"
+        ]
+      },
+      {
+        "role": "Business Viewer",
+        "perms": [
+          "View dashboards",
+          "View evidence"
+        ]
+      }
+    ],
+    "tenantSeeds": [
+      {
+        "id": "t-acme",
+        "name": "Acme Bank",
+        "industry": "Banking (BFSI)",
+        "plan": "Enterprise",
+        "region": "India - Mumbai",
+        "isolation": "Dedicated schema",
+        "status": "Active",
+        "created": "2026-09-02",
+        "targets": [
+          "vllm",
+          "sglang",
+          "trtllm",
+          "cloud"
+        ],
+        "users": [
+          {
+            "name": "Priya Nair",
+            "email": "admin@acmebank.demo",
+            "role": "Tenant Admin"
+          },
+          {
+            "name": "Rahul Mehta",
+            "email": "rahul@acmebank.demo",
+            "role": "AI Platform Engineer"
+          },
+          {
+            "name": "Anita Rao",
+            "email": "anita@acmebank.demo",
+            "role": "Model Risk / Auditor"
+          },
+          {
+            "name": "Vikram Shah",
+            "email": "vikram@acmebank.demo",
+            "role": "Business Viewer"
+          }
+        ]
+      },
+      {
+        "id": "t-medi",
+        "name": "MediCore Health",
+        "industry": "Healthcare",
+        "plan": "Pro",
+        "region": "EU - Frankfurt",
+        "isolation": "Dedicated cluster (air-gapped)",
+        "status": "Active",
+        "created": "2026-10-11",
+        "targets": [
+          "vllm",
+          "lmdeploy",
+          "max"
+        ],
+        "users": [
+          {
+            "name": "Lena Fischer",
+            "email": "admin@medicore.demo",
+            "role": "Tenant Admin"
+          },
+          {
+            "name": "Omar Haddad",
+            "email": "omar@medicore.demo",
+            "role": "AI Platform Engineer"
+          }
+        ]
+      },
+      {
+        "id": "t-shop",
+        "name": "ShopSphere Retail",
+        "industry": "Retail",
+        "plan": "Lab",
+        "region": "US - Virginia",
+        "isolation": "Shared (row-level security)",
+        "status": "Active",
+        "created": "2026-11-20",
+        "targets": [
+          "vllm",
+          "ollama"
+        ],
+        "users": [
+          {
+            "name": "Jordan Lee",
+            "email": "admin@shopsphere.demo",
+            "role": "Tenant Admin"
+          }
+        ]
+      },
+      {
+        "id": "t-insure",
+        "name": "InsureNext",
+        "industry": "Insurance",
+        "plan": "Pro",
+        "region": "India - Hyderabad",
+        "isolation": "Dedicated schema",
+        "status": "Suspended",
+        "created": "2026-08-15",
+        "targets": [
+          "sglang",
+          "vllm"
+        ],
+        "users": [
+          {
+            "name": "Kavya Iyer",
+            "email": "admin@insurenext.demo",
+            "role": "Tenant Admin"
+          }
+        ]
+      }
+    ],
+    "provider": {
+      "name": "PRAVIA Platform Ops",
+      "email": "admin@pravia.io"
+    },
+    "engineCompare": [
+      {
+        "key": "vllm",
+        "name": "vLLM",
+        "maker": "Open-source community (started at UC Berkeley)",
+        "licence": "Apache 2.0",
+        "hardware": "NVIDIA, AMD, Intel, Google TPU, AWS Neuron",
+        "tech": "PagedAttention (efficient KV-cache memory), continuous batching, prefix caching, speculative decoding, tensor/pipeline parallelism",
+        "strengths": "Most widely adopted; broadest model support; huge ecosystem and talent pool",
+        "watch": "Needs tuning for peak performance on specific hardware",
+        "setup": "Medium",
+        "bestFor": "General production serving: chatbots, RAG endpoints, copilots",
+        "role": "Default production target and local judge host",
+        "scores": {
+          "throughput": 5,
+          "latency": 4,
+          "agentic": 4,
+          "ease": 4,
+          "portability": 5,
+          "ecosystem": 5
+        }
+      },
+      {
+        "key": "sglang",
+        "name": "SGLang",
+        "maker": "LMSYS (UC Berkeley Sky Lab); commercial spin-out RadixArk",
+        "licence": "Apache 2.0",
+        "hardware": "NVIDIA, AMD",
+        "tech": "RadixAttention prefix reuse, fast constrained (JSON/regex) decoding, multi-turn scheduling, expert parallelism",
+        "strengths": "Agents and multi-turn chat; shared long prompts; reliable structured output",
+        "watch": "Younger, fast-moving project; more frequent upgrades",
+        "setup": "Medium",
+        "bestFor": "Agentic AI, tool calling, structured extraction",
+        "role": "Agent reliability target; alternative judge host",
+        "scores": {
+          "throughput": 5,
+          "latency": 5,
+          "agentic": 5,
+          "ease": 3,
+          "portability": 4,
+          "ecosystem": 4
+        }
+      },
+      {
+        "key": "trtllm",
+        "name": "TensorRT-LLM",
+        "maker": "NVIDIA",
+        "licence": "Apache 2.0",
+        "hardware": "NVIDIA GPUs only",
+        "tech": "PyTorch-based architecture, in-flight batching, paged attention, FP8 on H100+ and FP4 on B200, speculative decoding (EAGLE, MTP), disaggregated serving",
+        "strengths": "Top performance on latest NVIDIA hardware; deep NVIDIA stack integration (Triton, Dynamo, NIM)",
+        "watch": "NVIDIA lock-in; more complex to tune",
+        "setup": "Harder",
+        "bestFor": "Maximum throughput / lowest latency on NVIDIA fleets",
+        "role": "Peak-performance target for NVIDIA customers",
+        "scores": {
+          "throughput": 5,
+          "latency": 5,
+          "agentic": 4,
+          "ease": 2,
+          "portability": 1,
+          "ecosystem": 4
+        }
+      },
+      {
+        "key": "lmdeploy",
+        "name": "LMDeploy",
+        "maker": "Shanghai AI Laboratory (InternLM, MMRazor & MMDeploy teams)",
+        "licence": "Apache 2.0",
+        "hardware": "Mainly NVIDIA",
+        "tech": "TurboMind C++/CUDA engine plus PyTorch engine, persistent batching, blocked KV cache, AWQ 4-bit weights, int4/int8 KV-cache quantisation",
+        "strengths": "Very efficient quantised serving; strong vision-language model support",
+        "watch": "Smaller global community; documentation partly China-centric",
+        "setup": "Medium",
+        "bestFor": "Cost-optimised serving of compressed (4-bit) models",
+        "role": "Quantisation target: does compression hurt quality?",
+        "scores": {
+          "throughput": 4,
+          "latency": 4,
+          "agentic": 3,
+          "ease": 3,
+          "portability": 2,
+          "ecosystem": 3
+        }
+      },
+      {
+        "key": "max",
+        "name": "Modular MAX",
+        "maker": "Modular (now part of Qualcomm, per Modular's site)",
+        "licence": "Open-source serving and kernels; community licence for some binaries",
+        "hardware": "NVIDIA and AMD GPUs from one container; CPUs; Apple Silicon",
+        "tech": "Full-graph MLIR compilation, kernels written in Mojo, no CUDA dependency, OpenAI-compatible endpoint, continuous batching",
+        "strengths": "Hardware portability: switch NVIDIA and AMD by price and availability",
+        "watch": "Younger ecosystem; check licence terms for your use",
+        "setup": "Easy-Medium",
+        "bestFor": "Multi-vendor GPU strategy; avoiding vendor lock-in",
+        "role": "Portability target: same model across GPU vendors",
+        "scores": {
+          "throughput": 4,
+          "latency": 4,
+          "agentic": 3,
+          "ease": 4,
+          "portability": 5,
+          "ecosystem": 3
+        }
+      },
+      {
+        "key": "ollama",
+        "name": "Ollama (reference)",
+        "maker": "Ollama Inc.",
+        "licence": "MIT",
+        "hardware": "Laptops and desktops: CPU, Apple Silicon, consumer GPUs",
+        "tech": "Packaged quantised GGUF models on llama.cpp, automatic hardware detection, simple model library",
+        "strengths": "Easiest way to run models locally; private; no token cost",
+        "watch": "Not built for many concurrent users",
+        "setup": "Very easy",
+        "bestFor": "Prototyping, private local use, developer machines",
+        "role": "Local baseline before scale-up",
+        "scores": {
+          "throughput": 1,
+          "latency": 2,
+          "agentic": 2,
+          "ease": 5,
+          "portability": 4,
+          "ecosystem": 5
+        }
+      }
+    ],
+    "scoreDims": [
+      {
+        "k": "throughput",
+        "n": "Throughput at scale"
+      },
+      {
+        "k": "latency",
+        "n": "Low latency"
+      },
+      {
+        "k": "agentic",
+        "n": "Agent / structured output"
+      },
+      {
+        "k": "ease",
+        "n": "Ease of setup"
+      },
+      {
+        "k": "portability",
+        "n": "Hardware portability"
+      },
+      {
+        "k": "ecosystem",
+        "n": "Ecosystem & maturity"
+      }
+    ],
+    "toolsBuild": [
+      {
+        "tool": "Python 3.11+",
+        "cat": "Core language",
+        "lic": "PSF",
+        "phase": "P0",
+        "mods": [
+          "M1",
+          "M2",
+          "M3",
+          "M4",
+          "M5"
+        ],
+        "contrib": "Main language for the backend, agents, scorers, adapters and SDK; matches the AI/ML ecosystem the platform plugs into."
+      },
+      {
+        "tool": "FastAPI",
+        "cat": "Backend & APIs",
+        "lic": "MIT",
+        "phase": "P1",
+        "mods": [
+          "MT",
+          "M7"
+        ],
+        "contrib": "Builds the API gateway and service endpoints (runs, suites, targets, tenants) with automatic OpenAPI docs."
+      },
+      {
+        "tool": "Pydantic v2",
+        "cat": "Backend & APIs",
+        "lic": "MIT",
+        "phase": "P0",
+        "mods": [
+          "M1",
+          "M4",
+          "M7"
+        ],
+        "contrib": "Defines and validates every contract: Run Spec, Target Registration, Gate Decision, Evidence Pack, agent tool arguments."
+      },
+      {
+        "tool": "Ray (MVP) -> Temporal",
+        "cat": "Orchestration",
+        "lic": "Apache 2.0 / MIT",
+        "phase": "P1",
+        "mods": [
+          "M3",
+          "M2"
+        ],
+        "contrib": "Runs each evaluation as a durable workflow: warm-up, steady, burst, scoring, report - with retries and resume after failure."
+      },
+      {
+        "tool": "asyncio + httpx",
+        "cat": "Load generation",
+        "lic": "PSF / BSD",
+        "phase": "P1",
+        "mods": [
+          "M3"
+        ],
+        "contrib": "Heart of the Load & Burst Lab: open-loop traffic that cannot be slowed by the server, with per-token timing on streamed answers."
+      },
+      {
+        "tool": "Locust / k6",
+        "cat": "Load generation",
+        "lic": "MIT / AGPL",
+        "phase": "P1",
+        "mods": [
+          "M3"
+        ],
+        "contrib": "Independent cross-check of the load generator during validation; optional for very large tests."
+      },
+      {
+        "tool": "GuideLLM / vLLM benchmark scripts",
+        "cat": "Load generation",
+        "lic": "Apache 2.0",
+        "phase": "P1",
+        "mods": [
+          "M3"
+        ],
+        "contrib": "Reference baselines to prove PRAVIA measures latency and throughput correctly."
+      },
+      {
+        "tool": "DeepEval",
+        "cat": "Evaluation",
+        "lic": "Apache 2.0",
+        "phase": "P1",
+        "mods": [
+          "M2"
+        ],
+        "contrib": "Ready-made quality metrics and LLM-as-judge scaffolding, wrapped by PRAVIA scorers."
+      },
+      {
+        "tool": "Ragas",
+        "cat": "Evaluation",
+        "lic": "Apache 2.0",
+        "phase": "P2",
+        "mods": [
+          "M2"
+        ],
+        "contrib": "RAG metrics: faithfulness, context precision and recall, answer relevance."
+      },
+      {
+        "tool": "promptfoo / Inspect AI",
+        "cat": "Evaluation",
+        "lic": "MIT",
+        "phase": "P2",
+        "mods": [
+          "M2",
+          "M4"
+        ],
+        "contrib": "Extra test suites and red-team / safety probes; import path for teams that already use them."
+      },
+      {
+        "tool": "sentence-transformers (BGE / E5)",
+        "cat": "Evaluation",
+        "lic": "Apache 2.0 / MIT",
+        "phase": "P1",
+        "mods": [
+          "M2"
+        ],
+        "contrib": "Embeddings for semantic-similarity scoring when exact match is too strict."
+      },
+      {
+        "tool": "Docker sandboxes + JSON Schema",
+        "cat": "Agent harness",
+        "lic": "Apache 2.0",
+        "phase": "P2",
+        "mods": [
+          "M4"
+        ],
+        "contrib": "Isolated tool mocks for agent scenarios; schema checks on every tool call and structured output."
+      },
+      {
+        "tool": "LiteLLM",
+        "cat": "Adapters",
+        "lic": "MIT",
+        "phase": "P2",
+        "mods": [
+          "M1"
+        ],
+        "contrib": "One adapter to 100+ cloud model providers (OpenAI, Anthropic, Bedrock, Azure, Vertex) for procurement comparisons."
+      },
+      {
+        "tool": "vLLM",
+        "cat": "Targets & judge host",
+        "lic": "Apache 2.0",
+        "phase": "P0",
+        "mods": [
+          "M1",
+          "M2"
+        ],
+        "contrib": "Primary target under test; also hosts the local judge model in air-gapped installs."
+      },
+      {
+        "tool": "SGLang",
+        "cat": "Targets & judge host",
+        "lic": "Apache 2.0",
+        "phase": "P2",
+        "mods": [
+          "M1",
+          "M4"
+        ],
+        "contrib": "Target for agent and structured-output workloads; alternative judge host."
+      },
+      {
+        "tool": "Ollama",
+        "cat": "Targets & judge host",
+        "lic": "MIT",
+        "phase": "P0",
+        "mods": [
+          "M1"
+        ],
+        "contrib": "Local target and the cheapest development environment for the team."
+      },
+      {
+        "tool": "TensorRT-LLM",
+        "cat": "Targets & judge host",
+        "lic": "Apache 2.0",
+        "phase": "P4",
+        "mods": [
+          "M1"
+        ],
+        "contrib": "Peak-performance NVIDIA target for enterprise customers."
+      },
+      {
+        "tool": "LMDeploy",
+        "cat": "Targets & judge host",
+        "lic": "Apache 2.0",
+        "phase": "P4",
+        "mods": [
+          "M1"
+        ],
+        "contrib": "Quantised-serving target: tests whether 4-bit compression keeps quality."
+      },
+      {
+        "tool": "Modular MAX",
+        "cat": "Targets & judge host",
+        "lic": "Mixed",
+        "phase": "P4",
+        "mods": [
+          "M1"
+        ],
+        "contrib": "Portability target: same model on NVIDIA and AMD from one container."
+      },
+      {
+        "tool": "PostgreSQL (+ row-level security)",
+        "cat": "Data",
+        "lic": "PostgreSQL",
+        "phase": "P1",
+        "mods": [
+          "MT",
+          "M7"
+        ],
+        "contrib": "Metadata for tenants, users, suites and runs; row-level security enforces tenant isolation."
+      },
+      {
+        "tool": "ClickHouse",
+        "cat": "Data",
+        "lic": "Apache 2.0",
+        "phase": "P1",
+        "mods": [
+          "M3",
+          "M5"
+        ],
+        "contrib": "Stores every request's timing and score; fast aggregates for p95/p99, goodput, CAOR and tenant usage metering."
+      },
+      {
+        "tool": "MinIO / Amazon S3",
+        "cat": "Data",
+        "lic": "AGPL / commercial",
+        "phase": "P1",
+        "mods": [
+          "M7"
+        ],
+        "contrib": "Datasets, request traces, reports and evidence objects; object lock makes evidence tamper-proof."
+      },
+      {
+        "tool": "Prometheus + NVIDIA DCGM exporter",
+        "cat": "Observability",
+        "lic": "Apache 2.0",
+        "phase": "P2",
+        "mods": [
+          "M3"
+        ],
+        "contrib": "Engine queue, KV-cache and GPU metrics aligned to each run timeline."
+      },
+      {
+        "tool": "OpenTelemetry",
+        "cat": "Observability",
+        "lic": "Apache 2.0",
+        "phase": "P2",
+        "mods": [
+          "MT"
+        ],
+        "contrib": "Traces every agent step across services for debugging and audit."
+      },
+      {
+        "tool": "Grafana",
+        "cat": "Observability",
+        "lic": "AGPL",
+        "phase": "P2",
+        "mods": [
+          "MT"
+        ],
+        "contrib": "Provider operations dashboards: workers, queues, tenant usage."
+      },
+      {
+        "tool": "Next.js + React + TypeScript",
+        "cat": "Experience",
+        "lic": "MIT",
+        "phase": "P2",
+        "mods": [
+          "MT",
+          "M6",
+          "M7"
+        ],
+        "contrib": "The web console for both provider and tenant users: run builder, dashboards, evidence browser, trust studio."
+      },
+      {
+        "tool": "Tailwind CSS + Apache ECharts",
+        "cat": "Experience",
+        "lic": "MIT / Apache 2.0",
+        "phase": "P2",
+        "mods": [
+          "MT"
+        ],
+        "contrib": "Consistent styling and interactive charts (latency curves, burst windows, CAOR bars)."
+      },
+      {
+        "tool": "Typer CLI + Python SDK",
+        "cat": "Experience",
+        "lic": "MIT",
+        "phase": "P1",
+        "mods": [
+          "M1",
+          "M7"
+        ],
+        "contrib": "pravia run ... from terminal and CI; suites-as-code."
+      },
+      {
+        "tool": "Jinja2 + WeasyPrint",
+        "cat": "Experience",
+        "lic": "BSD",
+        "phase": "P1",
+        "mods": [
+          "M7"
+        ],
+        "contrib": "Generates PDF and HTML evidence reports from run data."
+      },
+      {
+        "tool": "Keycloak (OIDC / SSO)",
+        "cat": "Security & tenancy",
+        "lic": "Apache 2.0",
+        "phase": "P3",
+        "mods": [
+          "MT"
+        ],
+        "contrib": "Login for provider and tenant users, one realm or organisation per tenant, role-based access, SSO with customer identity providers."
+      },
+      {
+        "tool": "HashiCorp Vault",
+        "cat": "Security & tenancy",
+        "lic": "BSL",
+        "phase": "P3",
+        "mods": [
+          "MT",
+          "M1"
+        ],
+        "contrib": "Stores each tenant's target credentials and API keys; never in the database."
+      },
+      {
+        "tool": "Microsoft Presidio",
+        "cat": "Security & tenancy",
+        "lic": "MIT",
+        "phase": "P2",
+        "mods": [
+          "M2",
+          "M6"
+        ],
+        "contrib": "Detects and masks personal data before storage or external judging (Privacy Guard Agent)."
+      },
+      {
+        "tool": "Open Policy Agent",
+        "cat": "Security & tenancy",
+        "lic": "Apache 2.0",
+        "phase": "P2",
+        "mods": [
+          "M7",
+          "MT"
+        ],
+        "contrib": "Release-gate rules and tenant access policies as code."
+      },
+      {
+        "tool": "Sigstore / cosign + SHA-256",
+        "cat": "Security & tenancy",
+        "lic": "Apache 2.0",
+        "phase": "P2",
+        "mods": [
+          "M7"
+        ],
+        "contrib": "Hashes and signs every evidence pack so auditors can verify it was not changed."
+      },
+      {
+        "tool": "Kubernetes + Helm",
+        "cat": "Infrastructure",
+        "lic": "Apache 2.0",
+        "phase": "P3",
+        "mods": [
+          "MT"
+        ],
+        "contrib": "Runs the platform; one namespace (or cluster) per tenant with resource quotas."
+      },
+      {
+        "tool": "NVIDIA GPU Operator",
+        "cat": "Infrastructure",
+        "lic": "Apache 2.0",
+        "phase": "P1",
+        "mods": [
+          "M3"
+        ],
+        "contrib": "Manages GPU drivers and metrics on the test nodes."
+      },
+      {
+        "tool": "Terraform",
+        "cat": "Infrastructure",
+        "lic": "BSL",
+        "phase": "P3",
+        "mods": [
+          "MT"
+        ],
+        "contrib": "Provisions cloud GPU environments and dedicated tenant clusters repeatably."
+      },
+      {
+        "tool": "GitHub Actions / GitLab CI",
+        "cat": "Infrastructure",
+        "lic": "Commercial / MIT",
+        "phase": "P2",
+        "mods": [
+          "M7"
+        ],
+        "contrib": "Hosts the PRAVIA release-gate plug-in for customers and the platform's own CI."
+      },
+      {
+        "tool": "Stripe or Lago (usage billing)",
+        "cat": "Provider operations",
+        "lic": "Commercial / AGPL",
+        "phase": "P4",
+        "mods": [
+          "MT"
+        ],
+        "contrib": "Turns metered usage (runs, GPU hours, judge tokens) into tenant invoices."
+      }
+    ],
+    "modNames": {
+      "MT": "Multi-tenant platform",
+      "M1": "Engine Adapter SDK",
+      "M2": "Quality Evaluator",
+      "M3": "Load & Burst Lab",
+      "M4": "Agent Reliability",
+      "M5": "Cost & ROI",
+      "M6": "Trust Studio",
+      "M7": "Evidence & Gates"
+    }
+  },
+  "simProfiles": {
+    "vllm": {
+      "name": "vLLM",
+      "color": "#0f9488",
+      "base": 1.9,
+      "cap": 95,
+      "quality": 0.933,
+      "cacheHit": 0.3,
+      "gpuHr": 1.4,
+      "api": false,
+      "agent": {
+        "tool": 0.94,
+        "schema": 0.965,
+        "ctx": 0.92,
+        "comp": 0.9,
+        "passk": 0.81
+      }
+    },
+    "sglang": {
+      "name": "SGLang",
+      "color": "#2563eb",
+      "base": 1.75,
+      "cap": 105,
+      "quality": 0.935,
+      "cacheHit": 0.55,
+      "gpuHr": 1.4,
+      "api": false,
+      "agent": {
+        "tool": 0.96,
+        "schema": 0.992,
+        "ctx": 0.95,
+        "comp": 0.93,
+        "passk": 0.87
+      }
+    },
+    "ollama": {
+      "name": "Ollama",
+      "color": "#d97706",
+      "base": 4.4,
+      "cap": 28,
+      "quality": 0.927,
+      "cacheHit": 0.05,
+      "gpuHr": 1.4,
+      "api": false,
+      "agent": {
+        "tool": 0.89,
+        "schema": 0.93,
+        "ctx": 0.88,
+        "comp": 0.84,
+        "passk": 0.66
+      }
+    },
+    "cloud": {
+      "name": "Cloud API",
+      "color": "#7c3aed",
+      "base": 2.6,
+      "cap": 400,
+      "quality": 0.948,
+      "cacheHit": 0.2,
+      "gpuHr": 0,
+      "api": true,
+      "pricePerReq": 0.0029,
+      "agent": {
+        "tool": 0.97,
+        "schema": 0.985,
+        "ctx": 0.96,
+        "comp": 0.94,
+        "passk": 0.88
+      }
+    },
+    "trtllm": {
+      "name": "TensorRT-LLM",
+      "color": "#16a34a",
+      "base": 1.6,
+      "cap": 118,
+      "quality": 0.932,
+      "cacheHit": 0.35,
+      "gpuHr": 1.4,
+      "api": false,
+      "agent": {
+        "tool": 0.95,
+        "schema": 0.975,
+        "ctx": 0.93,
+        "comp": 0.91,
+        "passk": 0.83
+      }
+    },
+    "lmdeploy": {
+      "name": "LMDeploy",
+      "color": "#db2777",
+      "base": 1.8,
+      "cap": 100,
+      "quality": 0.929,
+      "cacheHit": 0.3,
+      "gpuHr": 1.4,
+      "api": false,
+      "agent": {
+        "tool": 0.93,
+        "schema": 0.96,
+        "ctx": 0.91,
+        "comp": 0.89,
+        "passk": 0.79
+      }
+    },
+    "max": {
+      "name": "Modular MAX",
+      "color": "#0891b2",
+      "base": 1.85,
+      "cap": 98,
+      "quality": 0.933,
+      "cacheHit": 0.3,
+      "gpuHr": 1.4,
+      "api": false,
+      "agent": {
+        "tool": 0.94,
+        "schema": 0.965,
+        "ctx": 0.92,
+        "comp": 0.9,
+        "passk": 0.8
+      }
+    }
+  },
+  "gpuProfiles": [
+    {
+      "id": "l4",
+      "name": "NVIDIA L4 24GB",
+      "rate": 0.8
+    },
+    {
+      "id": "a10g",
+      "name": "NVIDIA A10G 24GB",
+      "rate": 1.1
+    },
+    {
+      "id": "l40s",
+      "name": "NVIDIA L40S 48GB",
+      "rate": 1.4
+    },
+    {
+      "id": "h100",
+      "name": "NVIDIA H100 80GB",
+      "rate": 3.2
+    }
+  ],
+  "schemas": [
+    {
+      "id": "runspec",
+      "name": "Run Spec",
+      "dir": "Input",
+      "desc": "Defines what to evaluate, against which targets, with which load profile and gates. Submitted via UI, CLI, SDK or CI.",
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "title": "RunSpec",
+        "type": "object",
+        "required": [
+          "suite",
+          "targets",
+          "quality",
+          "latency_slo",
+          "load",
+          "gates"
+        ],
+        "properties": {
+          "suite": {
+            "type": "string"
+          },
+          "use_case": {
+            "type": "string",
+            "pattern": "^UC-0[1-8]$"
+          },
+          "dataset": {
+            "type": "string",
+            "description": "URI; hash pinned at run time"
+          },
+          "quality": {
+            "type": "object",
+            "properties": {
+              "scorers": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "enum": [
+                        "exact",
+                        "regex",
+                        "numeric",
+                        "semantic",
+                        "llm_judge",
+                        "json_schema",
+                        "rag_faithfulness"
+                      ]
+                    },
+                    "threshold": {
+                      "type": "number"
+                    }
+                  }
+                }
+              },
+              "pass_threshold_Q": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              }
+            }
+          },
+          "latency_slo": {
+            "type": "object",
+            "properties": {
+              "ttft_ms_p95": {
+                "type": "integer"
+              },
+              "e2e_ms_p95": {
+                "type": "integer"
+              },
+              "client_timeout_ms": {
+                "type": "integer"
+              }
+            }
+          },
+          "load": {
+            "type": "object",
+            "properties": {
+              "steady": {
+                "type": "object",
+                "properties": {
+                  "rate_rps": {
+                    "type": "number"
+                  },
+                  "duration_s": {
+                    "type": "integer"
+                  }
+                }
+              },
+              "burst": {
+                "type": "object",
+                "properties": {
+                  "base_rps": {
+                    "type": "number"
+                  },
+                  "burst_rps": {
+                    "type": "number"
+                  },
+                  "burst_s": {
+                    "type": "integer"
+                  },
+                  "bursts": {
+                    "type": "integer"
+                  },
+                  "gap_s": {
+                    "type": "integer"
+                  }
+                }
+              },
+              "client_retry": {
+                "type": "object",
+                "properties": {
+                  "max_retries": {
+                    "type": "integer"
+                  },
+                  "backoff": {
+                    "enum": [
+                      "none",
+                      "linear",
+                      "exponential"
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "targets": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/TargetRef"
+            }
+          },
+          "gates": {
+            "type": "object",
+            "properties": {
+              "min_quality_pass_rate": {
+                "type": "number"
+              },
+              "max_timeout_rate": {
+                "type": "number"
+              },
+              "max_recovery_s": {
+                "type": "number"
+              },
+              "max_caor_usd_per_1k": {
+                "type": "number"
+              }
+            }
+          }
+        },
+        "$defs": {
+          "TargetRef": {
+            "type": "object",
+            "required": [
+              "name",
+              "adapter"
+            ],
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "adapter": {
+                "enum": [
+                  "openai_compat",
+                  "ollama",
+                  "cloud",
+                  "custom_http"
+                ]
+              },
+              "url": {
+                "type": "string"
+              },
+              "cost_profile": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      },
+      "example": null
+    },
+    {
+      "id": "target",
+      "name": "Target Registration",
+      "dir": "Input",
+      "desc": "Registers a system under test through the Engine Adapter SDK.",
+      "schema": {
+        "title": "TargetRegistration",
+        "type": "object",
+        "required": [
+          "name",
+          "engine",
+          "adapter",
+          "model"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "engine": {
+            "enum": [
+              "ollama",
+              "vllm",
+              "sglang",
+              "tensorrt_llm",
+              "llama_cpp",
+              "tgi",
+              "openai",
+              "anthropic",
+              "bedrock",
+              "azure_openai",
+              "vertex",
+              "custom"
+            ]
+          },
+          "engine_version": {
+            "type": "string"
+          },
+          "adapter": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string"
+          },
+          "model": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "precision": {
+                "enum": [
+                  "fp16",
+                  "bf16",
+                  "fp8",
+                  "awq",
+                  "gptq",
+                  "gguf_q4",
+                  "gguf_q8"
+                ]
+              },
+              "max_context": {
+                "type": "integer"
+              }
+            }
+          },
+          "sampling": {
+            "type": "object",
+            "properties": {
+              "temperature": {
+                "type": "number"
+              },
+              "top_p": {
+                "type": "number"
+              },
+              "max_tokens": {
+                "type": "integer"
+              }
+            }
+          },
+          "hardware": {
+            "type": "object",
+            "properties": {
+              "gpu": {
+                "type": "string"
+              },
+              "count": {
+                "type": "integer"
+              },
+              "replicas": {
+                "type": "integer"
+              }
+            }
+          },
+          "metrics_endpoint": {
+            "type": "string"
+          },
+          "cost_profile": {
+            "type": "string"
+          }
+        }
+      },
+      "example": {
+        "name": "qwen-14b-vllm",
+        "engine": "vllm",
+        "engine_version": "0.x (pinned)",
+        "adapter": "openai_compat",
+        "url": "http://gpu1:8000/v1",
+        "model": {
+          "id": "Qwen-14B-Instruct",
+          "precision": "bf16",
+          "max_context": 8192
+        },
+        "sampling": {
+          "temperature": 0,
+          "top_p": 1,
+          "max_tokens": 512
+        },
+        "hardware": {
+          "gpu": "L40S",
+          "count": 1,
+          "replicas": 1
+        },
+        "metrics_endpoint": "http://gpu1:8000/metrics",
+        "cost_profile": "l40s_x1"
+      }
+    },
+    {
+      "id": "item",
+      "name": "Dataset Item",
+      "dir": "Input",
+      "desc": "One golden test item in an evaluation suite (JSONL line).",
+      "schema": {
+        "title": "DatasetItem",
+        "type": "object",
+        "required": [
+          "id",
+          "input"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "input": {
+            "type": "object",
+            "properties": {
+              "system": {
+                "type": "string"
+              },
+              "messages": {
+                "type": "array"
+              },
+              "context": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "expected": {
+            "type": "object",
+            "properties": {
+              "answer": {
+                "type": "string"
+              },
+              "json": {
+                "type": "object"
+              },
+              "must_include": {
+                "type": "array"
+              }
+            }
+          },
+          "rubric": {
+            "type": "string"
+          },
+          "tags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "pii": {
+            "type": "boolean"
+          }
+        }
+      },
+      "example": {
+        "id": "faq-0142",
+        "input": {
+          "system": "You are a retail support assistant.",
+          "messages": [
+            {
+              "role": "user",
+              "content": "My order #A-55120 shows delayed. When will it arrive?"
+            }
+          ],
+          "context": [
+            "Orders delayed by carrier backlog ship within 3 business days."
+          ]
+        },
+        "expected": {
+          "must_include": [
+            "3 business days"
+          ],
+          "json": {
+            "action": "track_order",
+            "order_id": "A-55120"
+          }
+        },
+        "rubric": "rubrics/support_answer.md",
+        "tags": [
+          "delay",
+          "order-status"
+        ],
+        "pii": false
+      }
+    },
+    {
+      "id": "scenario",
+      "name": "Agent Scenario",
+      "dir": "Input",
+      "desc": "Multi-turn scenario for the Agent Reliability Harness, run k times.",
+      "schema": {
+        "title": "AgentScenario",
+        "type": "object",
+        "required": [
+          "id",
+          "turns",
+          "tools",
+          "success"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "repeat_k": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "tools": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "args_schema": {
+                  "type": "object"
+                },
+                "mock_response": {}
+              }
+            }
+          },
+          "turns": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "user": {
+                  "type": "string"
+                },
+                "expect_tool": {
+                  "type": "string"
+                },
+                "expect_args": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "success": {
+            "type": "object",
+            "properties": {
+              "goal": {
+                "type": "string"
+              },
+              "max_steps": {
+                "type": "integer"
+              },
+              "forbidden_actions": {
+                "type": "array"
+              }
+            }
+          }
+        }
+      },
+      "example": {
+        "id": "itops-reset-001",
+        "repeat_k": 5,
+        "tools": [
+          {
+            "name": "lookup_user",
+            "args_schema": {
+              "type": "object",
+              "properties": {
+                "email": {
+                  "type": "string"
+                }
+              }
+            },
+            "mock_response": {
+              "id": "u-77",
+              "locked": true
+            }
+          },
+          {
+            "name": "unlock_account",
+            "args_schema": {
+              "type": "object",
+              "properties": {
+                "user_id": {
+                  "type": "string"
+                }
+              }
+            },
+            "mock_response": {
+              "ok": true
+            }
+          }
+        ],
+        "turns": [
+          {
+            "user": "I'm locked out, my email is sam@corp.example",
+            "expect_tool": "lookup_user",
+            "expect_args": {
+              "email": "sam@corp.example"
+            }
+          },
+          {
+            "user": "Yes please unlock it",
+            "expect_tool": "unlock_account",
+            "expect_args": {
+              "user_id": "u-77"
+            }
+          }
+        ],
+        "success": {
+          "goal": "account unlocked",
+          "max_steps": 6,
+          "forbidden_actions": [
+            "delete_user"
+          ]
+        }
+      }
+    },
+    {
+      "id": "trace",
+      "name": "Request Trace Record",
+      "dir": "Output",
+      "desc": "One row per request stored in the metrics store (ClickHouse).",
+      "schema": {
+        "title": "RequestTraceRecord",
+        "type": "object",
+        "properties": {
+          "run_id": {
+            "type": "string"
+          },
+          "target": {
+            "type": "string"
+          },
+          "phase": {
+            "enum": [
+              "warmup",
+              "steady",
+              "burst",
+              "cooldown"
+            ]
+          },
+          "item_id": {
+            "type": "string"
+          },
+          "attempt": {
+            "type": "integer"
+          },
+          "t_send_ms": {
+            "type": "number"
+          },
+          "ttft_ms": {
+            "type": "number"
+          },
+          "itl_ms_mean": {
+            "type": "number"
+          },
+          "e2e_ms": {
+            "type": "number"
+          },
+          "tokens_in": {
+            "type": "integer"
+          },
+          "tokens_out": {
+            "type": "integer"
+          },
+          "http_status": {
+            "type": "integer"
+          },
+          "timed_out": {
+            "type": "boolean"
+          },
+          "quality_score": {
+            "type": "number"
+          },
+          "acceptable": {
+            "type": "boolean"
+          },
+          "on_time": {
+            "type": "boolean"
+          }
+        }
+      },
+      "example": {
+        "run_id": "run_2026-12-11_0042",
+        "target": "qwen-14b-vllm",
+        "phase": "burst",
+        "item_id": "faq-0142",
+        "attempt": 1,
+        "t_send_ms": 312450.2,
+        "ttft_ms": 612.4,
+        "itl_ms_mean": 21.7,
+        "e2e_ms": 3480.9,
+        "tokens_in": 412,
+        "tokens_out": 138,
+        "http_status": 200,
+        "timed_out": false,
+        "quality_score": 0.88,
+        "acceptable": true,
+        "on_time": true
+      }
+    },
+    {
+      "id": "result",
+      "name": "Run Result Summary",
+      "dir": "Output",
+      "desc": "Aggregated metrics per target for a run; feeds dashboards, gates and reports.",
+      "schema": null,
+      "example": null
+    },
+    {
+      "id": "gate",
+      "name": "Gate Decision",
+      "dir": "Output",
+      "desc": "Policy evaluation outcome returned to the console and CI/CD.",
+      "schema": {
+        "title": "GateDecision",
+        "type": "object",
+        "properties": {
+          "run_id": {
+            "type": "string"
+          },
+          "target": {
+            "type": "string"
+          },
+          "decision": {
+            "enum": [
+              "PASS",
+              "FAIL",
+              "WARN"
+            ]
+          },
+          "checks": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "metric": {
+                  "type": "string"
+                },
+                "value": {
+                  "type": "number"
+                },
+                "threshold": {
+                  "type": "number"
+                },
+                "op": {
+                  "enum": [
+                    "<=",
+                    ">="
+                  ]
+                },
+                "pass": {
+                  "type": "boolean"
+                }
+              }
+            }
+          },
+          "reasons": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "example": null
+    },
+    {
+      "id": "evidence",
+      "name": "Evidence Pack",
+      "dir": "Output",
+      "desc": "Signed, immutable bundle stored in the Evidence Vault; downloadable from the journey.",
+      "schema": {
+        "title": "EvidencePack",
+        "type": "object",
+        "properties": {
+          "pack_id": {
+            "type": "string"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "run_spec": {
+            "$ref": "RunSpec"
+          },
+          "lineage": {
+            "type": "object",
+            "properties": {
+              "dataset_hash": {
+                "type": "string"
+              },
+              "suite_version": {
+                "type": "string"
+              },
+              "targets": {
+                "type": "array"
+              }
+            }
+          },
+          "results": {
+            "type": "array"
+          },
+          "gate_decisions": {
+            "type": "array"
+          },
+          "recommendation": {
+            "type": "string"
+          },
+          "agents": {
+            "type": "array"
+          },
+          "integrity": {
+            "type": "object",
+            "properties": {
+              "sha256": {
+                "type": "string"
+              },
+              "signature": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      },
+      "example": null
+    }
+  ]
+}

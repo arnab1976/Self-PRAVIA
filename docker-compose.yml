@@ -1,0 +1,33 @@
+# PRAVIA local stack:  docker compose up --build   ->  http://localhost:8080
+services:
+  db:
+    image: postgres:16-alpine
+    environment: { POSTGRES_USER: pravia, POSTGRES_PASSWORD: pravia, POSTGRES_DB: pravia }
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck: { test: ["CMD-SHELL", "pg_isready -U pravia"], interval: 5s, retries: 10 }
+  api:
+    build: ./backend
+    environment:
+      DATABASE_URL: postgresql+psycopg://pravia:pravia@db:5432/pravia
+      JWT_SECRET: ${JWT_SECRET:-dev-only-secret-change-me-in-production-0123456789}
+      PRAVIA_MODE: ${PRAVIA_MODE:-simulated}
+      SEED_DEMO_DATA: "true"
+      CORS_ORIGINS: http://localhost:8080
+    command: sh -c "pip install --no-cache-dir 'psycopg[binary]>=3.1' && uvicorn app.main:app --host 0.0.0.0 --port 8000"
+    depends_on: { db: { condition: service_healthy } }
+    ports: ["8000:8000"]
+  web:
+    build: ./frontend
+    depends_on: [api]
+    ports: ["8080:80"]
+  # Optional: a real engine to test in live mode (needs an NVIDIA GPU + nvidia-container-toolkit)
+  # vllm:
+  #   image: vllm/vllm-openai:latest
+  #   command: ["--model", "Qwen/Qwen2.5-7B-Instruct"]
+  #   ports: ["8001:8000"]
+  #   deploy: { resources: { reservations: { devices: [{ driver: nvidia, count: 1, capabilities: [gpu] }] } } }
+  # ollama:
+  #   image: ollama/ollama:latest
+  #   ports: ["11434:11434"]
+volumes:
+  pgdata:
