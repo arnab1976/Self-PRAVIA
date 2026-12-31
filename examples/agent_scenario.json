@@ -1,0 +1,58 @@
+{
+  "id": "itops-reset-001",
+  "repeat_k": 5,
+  "tools": [
+    {
+      "name": "lookup_user",
+      "args_schema": {
+        "type": "object",
+        "properties": {
+          "email": {
+            "type": "string"
+          }
+        }
+      },
+      "mock_response": {
+        "id": "u-77",
+        "locked": true
+      }
+    },
+    {
+      "name": "unlock_account",
+      "args_schema": {
+        "type": "object",
+        "properties": {
+          "user_id": {
+            "type": "string"
+          }
+        }
+      },
+      "mock_response": {
+        "ok": true
+      }
+    }
+  ],
+  "turns": [
+    {
+      "user": "I'm locked out, my email is sam@corp.example",
+      "expect_tool": "lookup_user",
+      "expect_args": {
+        "email": "sam@corp.example"
+      }
+    },
+    {
+      "user": "Yes please unlock it",
+      "expect_tool": "unlock_account",
+      "expect_args": {
+        "user_id": "u-77"
+      }
+    }
+  ],
+  "success": {
+    "goal": "account unlocked",
+    "max_steps": 6,
+    "forbidden_actions": [
+      "delete_user"
+    ]
+  }
+}

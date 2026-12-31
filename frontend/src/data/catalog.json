@@ -1,0 +1,497 @@
+{
+ "platform": {
+  "meta": {
+   "name": "PRAVIA",
+   "full": "Performance, Reliability & Assurance Validation for Inference & Agents",
+   "tagline": "Evidence-grade assurance for every AI engine and agent",
+   "oneLiner": "PRAVIA is a test and certification centre for AI. Register any AI system - a chatbot, a knowledge assistant, an agent, a model, an inference engine, a hardware choice or a team that uses AI - and PRAVIA tests whether it is correct & safe, reliable, fast and worth the money, then issues a signed scorecard."
+  },
+  "provider": {
+   "name": "PRAVIA Platform Ops",
+   "email": "admin@pravia.io"
+  },
+  "problems": [
+   [
+    "Every AI system is tested differently - or not at all",
+    "Each team invents its own checks, so a chatbot, an agent and a model cannot be compared or trusted the same way."
+   ],
+   [
+    "A good demo is not proof",
+    "Systems that impress in a demo fail on real questions, busy hours, edge cases or cost."
+   ],
+   [
+    "Risk, audit and regulators need evidence",
+    "\"It looked fine\" is not an answer. Decisions need a repeatable test and a record that cannot be changed."
+   ],
+   [
+    "Changes break things silently",
+    "A new model, prompt or version can quietly get worse. Without a baseline nobody notices until users do."
+   ]
+  ],
+  "answers": [
+   [
+    "One catalog",
+    "27 target types in 5 categories. Every AI system fits exactly one type, so like is always tested with like."
+   ],
+   [
+    "One test profile per type",
+    "Each type has its own parameters and pass rules in four groups: Correct & safe, Reliable, Fast, Worth the money."
+   ],
+   [
+    "One scorecard",
+    "A score out of 100 and a clear status: PASS, PASS WITH WARNINGS or FAIL - with every measurement and reason."
+   ],
+   [
+    "Signed evidence",
+    "Each scorecard is sealed with a hash and kept in the tenant's own vault, ready for audit and release decisions."
+   ]
+  ],
+  "benefits": [
+   [
+    "Business owners",
+    "Know whether an AI system is ready to go live, in plain language, before customers find out.",
+    "&#128188;"
+   ],
+   [
+    "AI & engineering teams",
+    "A ready-made test profile for whatever they built, a fair way to compare options, and regression checks on every change.",
+    "&#128736;"
+   ],
+   [
+    "Risk, compliance & audit",
+    "Critical rules that can never be averaged away, tamper-evident evidence and a full audit trail.",
+    "&#9878;"
+   ],
+   [
+    "Leadership",
+    "One view of every AI system in the company: what passes, what fails, and what it costs.",
+    "&#128200;"
+   ]
+  ],
+  "agents": [
+   {
+    "id": "orchestrator",
+    "name": "Certification Orchestrator Agent",
+    "icon": "&#127899;",
+    "plane": "Control plane",
+    "job": "Plans each certification, calls the other agents in order and checks the tenant's quota and permissions.",
+    "inputs": "Target, test mode",
+    "outputs": "Run plan, timeline"
+   },
+   {
+    "id": "classifier",
+    "name": "Target Classifier Agent",
+    "icon": "&#129517;",
+    "plane": "Control plane",
+    "job": "Confirms the target sits in exactly one of the 27 types using the decision tree, so like is tested with like.",
+    "inputs": "Target description, type",
+    "outputs": "Confirmed type and category"
+   },
+   {
+    "id": "profile",
+    "name": "Test Profile Agent",
+    "icon": "&#128203;",
+    "plane": "Control plane",
+    "job": "Loads the type's parameters and pass rules and applies any stricter rules the tenant set (never looser).",
+    "inputs": "Type, tenant overrides",
+    "outputs": "Test profile"
+   },
+   {
+    "id": "privacy",
+    "name": "Privacy Guard Agent",
+    "icon": "&#128737;",
+    "plane": "Data plane",
+    "job": "Masks personal data in the test items before anything is sent to the target.",
+    "inputs": "Test items",
+    "outputs": "Masked test items, masking count"
+   },
+   {
+    "id": "connector",
+    "name": "Connector Agent",
+    "icon": "&#128268;",
+    "plane": "Execution plane",
+    "job": "Connects to the target's endpoint, checks it responds and records the exact version tested.",
+    "inputs": "Endpoint, credentials",
+    "outputs": "Connection check, lineage"
+   },
+   {
+    "id": "judge",
+    "name": "Quality Judge Agent",
+    "icon": "&#9989;",
+    "plane": "Execution plane",
+    "job": "Scores answers against approved answers and safety rules: accuracy, grounding, harmful output, made-up facts.",
+    "inputs": "Answers, approved answers, rules",
+    "outputs": "Correct & safe measurements"
+   },
+   {
+    "id": "agenttest",
+    "name": "Agent Reliability Tester",
+    "icon": "&#129302;",
+    "plane": "Execution plane",
+    "job": "Runs scenario tasks for agents and tools: right tool, forbidden actions, hand-overs, success over repeated runs.",
+    "inputs": "Scenarios, sandbox",
+    "outputs": "Task and tool measurements"
+   },
+   {
+    "id": "traffic",
+    "name": "Load & Burst Agent",
+    "icon": "&#9889;",
+    "plane": "Execution plane",
+    "job": "Sends steady and peak traffic to measure speed, timeouts, failures and recovery.",
+    "inputs": "Traffic profile",
+    "outputs": "Fast and Reliable measurements"
+   },
+   {
+    "id": "cost",
+    "name": "Cost Analyst Agent",
+    "icon": "&#128176;",
+    "plane": "Execution plane",
+    "job": "Works out the cost per good answer, case, page, camera or hour and compares it with the budget.",
+    "inputs": "Usage, prices, results",
+    "outputs": "Worth the money measurements"
+   },
+   {
+    "id": "vision",
+    "name": "Vision Scorer Agent",
+    "icon": "&#128247;",
+    "plane": "Execution plane (add-on)",
+    "job": "Measures image and video systems: detection rate, false alarms, latency per frame.",
+    "inputs": "Labelled images / video",
+    "outputs": "Vision measurements"
+   },
+   {
+    "id": "voice",
+    "name": "Voice Scorer Agent",
+    "icon": "&#127908;",
+    "plane": "Execution plane (add-on)",
+    "job": "Measures speech systems: word error rate, intent understanding, voice quality, response delay.",
+    "inputs": "Recorded calls",
+    "outputs": "Voice measurements"
+   },
+   {
+    "id": "retrieval",
+    "name": "Retrieval Scorer Agent",
+    "icon": "&#128269;",
+    "plane": "Execution plane (add-on)",
+    "job": "Measures search components: right document in the top results, ranking quality, freshness.",
+    "inputs": "Queries with correct documents",
+    "outputs": "Retrieval measurements"
+   },
+   {
+    "id": "mlscore",
+    "name": "ML Prediction Scorer Agent",
+    "icon": "&#128202;",
+    "plane": "Execution plane (add-on)",
+    "job": "Measures traditional ML models on historical cases: precision, recall, fairness, drift, forecast error.",
+    "inputs": "Historical cases with outcomes",
+    "outputs": "ML measurements"
+   },
+   {
+    "id": "trust",
+    "name": "Trust Calibration Agent",
+    "icon": "&#129309;",
+    "plane": "Execution plane",
+    "job": "Plants known-wrong AI answers in people's work queues and measures how many they catch.",
+    "inputs": "Planted cases, reviewer actions",
+    "outputs": "Workforce trust measurements"
+   },
+   {
+    "id": "drift",
+    "name": "Regression & Drift Agent",
+    "icon": "&#128201;",
+    "plane": "Assurance plane",
+    "job": "Compares a new version with the last passing scorecard and flags anything that got worse; runs scheduled monitoring.",
+    "inputs": "Current and baseline scorecards",
+    "outputs": "Regression list"
+   },
+   {
+    "id": "scorecard",
+    "name": "Scorecard Agent",
+    "icon": "&#127942;",
+    "plane": "Assurance plane",
+    "job": "Turns measurements into parameter scores, group scores and the overall score out of 100.",
+    "inputs": "Measurements, profile",
+    "outputs": "Scores"
+   },
+   {
+    "id": "gate",
+    "name": "Policy Gate Agent",
+    "icon": "&#128678;",
+    "plane": "Assurance plane",
+    "job": "Applies the status rules: any broken critical rule is FAIL, whatever the score.",
+    "inputs": "Scores, rule results",
+    "outputs": "PASS / PASS WITH WARNINGS / FAIL"
+   },
+   {
+    "id": "scribe",
+    "name": "Evidence Scribe Agent",
+    "icon": "&#128274;",
+    "plane": "Assurance plane",
+    "job": "Seals the scorecard with a hash and signature and stores it in the tenant's evidence vault.",
+    "inputs": "Scorecard",
+    "outputs": "Signed evidence"
+   }
+  ],
+  "plans": [
+   {
+    "id": "Lab",
+    "maxTargets": 5,
+    "runs": 25,
+    "users": 5,
+    "price": "Free trial",
+    "priceNum": 0,
+    "features": "Core target types, certify & compare, scorecard download"
+   },
+   {
+    "id": "Pro",
+    "maxTargets": 25,
+    "runs": 200,
+    "users": 25,
+    "price": "$2,500 / month (illustrative)",
+    "priceNum": 2500,
+    "features": "+ Regression & monitoring, stricter tenant rules, API & CI/CD gates"
+   },
+   {
+    "id": "Enterprise",
+    "maxTargets": 200,
+    "runs": 1000,
+    "users": 500,
+    "price": "$12,000 / month (illustrative)",
+    "priceNum": 12000,
+    "features": "+ SSO, add-on modules (vision, voice, retrieval, ML), dedicated or air-gapped isolation"
+   }
+  ],
+  "isolationModels": [
+   {
+    "name": "Shared (row-level security)",
+    "d": "One database, every row tagged with the tenant ID and protected by row-level security. Lowest cost."
+   },
+   {
+    "name": "Dedicated schema",
+    "d": "Separate database schema, storage bucket and Kubernetes namespace per tenant. Balanced isolation and cost."
+   },
+   {
+    "name": "Dedicated cluster (air-gapped)",
+    "d": "Separate cluster and local judge models; no outbound calls. For regulated industries."
+   }
+  ],
+  "roles": [
+   {
+    "role": "Tenant Admin",
+    "perms": [
+     "Manage users",
+     "Register targets",
+     "Run tests",
+     "View scorecards",
+     "Approve releases",
+     "Billing view"
+    ]
+   },
+   {
+    "role": "AI Platform Engineer",
+    "perms": [
+     "Register targets",
+     "Run tests",
+     "View scorecards"
+    ]
+   },
+   {
+    "role": "Model Risk / Auditor",
+    "perms": [
+     "View scorecards",
+     "Approve releases"
+    ]
+   },
+   {
+    "role": "Business Viewer",
+    "perms": [
+     "View scorecards"
+    ]
+   }
+  ],
+  "roadmap": [
+   {
+    "r": "Release 1",
+    "t": "Core certification",
+    "w": "Weeks 1-10",
+    "items": [
+     "Target catalog, classifier & test profiles",
+     "Certify and Compare modes",
+     "Scorecards, status rules & evidence vault",
+     "Multi-tenant provider and tenant consoles",
+     "Live testing of text-based targets"
+    ]
+   },
+   {
+    "r": "Release 2",
+    "t": "Change control",
+    "w": "Weeks 11-18",
+    "items": [
+     "Regression mode with baselines",
+     "Scheduled monitoring and alerts",
+     "Stricter tenant rules",
+     "API and CI/CD release gates"
+    ]
+   },
+   {
+    "r": "Release 3",
+    "t": "Add-on modules",
+    "w": "Weeks 19-26",
+    "items": [
+     "Retrieval module (B16)",
+     "ML Prediction module (C20-C22)",
+     "Vision module (A8)",
+     "Voice module (A9)"
+    ]
+   },
+   {
+    "r": "Release 4",
+    "t": "Enterprise scale",
+    "w": "Weeks 27-32",
+    "items": [
+     "SSO and air-gapped deployment",
+     "Portfolio reporting for leadership",
+     "Regulator-ready evidence exports",
+     "Marketplace of industry test packs"
+    ]
+   }
+  ],
+  "tenantSeeds": [
+   {
+    "id": "t-acme",
+    "name": "Acme Bank",
+    "industry": "Banking (BFSI)",
+    "plan": "Enterprise",
+    "region": "India - Mumbai",
+    "isolation": "Dedicated schema",
+    "status": "Active",
+    "created": "2026-09-02",
+    "users": [
+     {
+      "name": "Priya Nair",
+      "email": "admin@acmebank.demo",
+      "role": "Tenant Admin"
+     },
+     {
+      "name": "Rahul Mehta",
+      "email": "rahul@acmebank.demo",
+      "role": "AI Platform Engineer"
+     },
+     {
+      "name": "Anita Rao",
+      "email": "anita@acmebank.demo",
+      "role": "Model Risk / Auditor"
+     },
+     {
+      "name": "Vikram Shah",
+      "email": "vikram@acmebank.demo",
+      "role": "Business Viewer"
+     }
+    ]
+   },
+   {
+    "id": "t-medi",
+    "name": "MediCore Health",
+    "industry": "Healthcare",
+    "plan": "Pro",
+    "region": "EU - Frankfurt",
+    "isolation": "Dedicated cluster (air-gapped)",
+    "status": "Active",
+    "created": "2026-10-11",
+    "users": [
+     {
+      "name": "Lena Fischer",
+      "email": "admin@medicore.demo",
+      "role": "Tenant Admin"
+     },
+     {
+      "name": "Omar Haddad",
+      "email": "omar@medicore.demo",
+      "role": "AI Platform Engineer"
+     }
+    ]
+   },
+   {
+    "id": "t-shop",
+    "name": "ShopSphere Retail",
+    "industry": "Retail",
+    "plan": "Lab",
+    "region": "US - Virginia",
+    "isolation": "Shared (row-level security)",
+    "status": "Active",
+    "created": "2026-11-20",
+    "users": [
+     {
+      "name": "Jordan Lee",
+      "email": "admin@shopsphere.demo",
+      "role": "Tenant Admin"
+     }
+    ]
+   },
+   {
+    "id": "t-insure",
+    "name": "InsureNext",
+    "industry": "Insurance",
+    "plan": "Pro",
+    "region": "India - Hyderabad",
+    "isolation": "Dedicated schema",
+    "status": "Suspended",
+    "created": "2026-08-15",
+    "users": [
+     {
+      "name": "Kavya Iyer",
+      "email": "admin@insurenext.demo",
+      "role": "Tenant Admin"
+     }
+    ]
+   }
+  ],
+  "examples": [
+   {
+    "name": "PRISM Clinical Assistant",
+    "type_id": "A1",
+    "score": 91.8,
+    "status": "PASS",
+    "reasons": []
+   },
+   {
+    "name": "Solace Agent Mesh (SDLC)",
+    "type_id": "A4",
+    "score": 75.4,
+    "status": "FAIL",
+    "reasons": [
+     {
+      "param": "task_completion",
+      "critical": true,
+      "text": "Task completed 81.1 % breaks rule >= 90 (critical)"
+     },
+     {
+      "param": "handover_accuracy",
+      "critical": true,
+      "text": "Correct agent hand-over 86.5 % breaks rule >= 95 (critical)"
+     }
+    ]
+   },
+   {
+    "name": "Engine bake-off: vLLM vs SGLang",
+    "type_id": "B10",
+    "score": 89.0,
+    "status": "PASS",
+    "reasons": []
+   },
+   {
+    "name": "Store CCTV Safety Vision",
+    "type_id": "A8",
+    "score": 87.8,
+    "status": "WARN",
+    "reasons": [
+     {
+      "param": "false_alarm_rate",
+      "critical": false,
+      "text": "False alarms 5.5 % breaks rule <= 5"
+     }
+    ]
+   }
+  ]
+ }
+}

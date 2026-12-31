@@ -1,0 +1,2489 @@
+{
+ "version": "2.0",
+ "groups": {
+  "C": "Correct & safe",
+  "F": "Fast",
+  "R": "Reliable",
+  "W": "Worth the money"
+ },
+ "group_weights": {
+  "C": 40,
+  "R": 25,
+  "F": 20,
+  "W": 15
+ },
+ "status_rules": {
+  "PASS": "Every rule met",
+  "WARN": "All critical rules met; one or more minor rules missed",
+  "FAIL": "One or more critical rules broken (score does not override)"
+ },
+ "categories": [
+  {
+   "id": "A",
+   "name": "Complete AI applications",
+   "color": "#0f9488",
+   "definition": "A finished AI product that end users or business processes use directly.",
+   "rule": "Classify by main input first (image/video, speech, text), then by the application's main job."
+  },
+  {
+   "id": "B",
+   "name": "Building blocks inside AI applications",
+   "color": "#2563eb",
+   "definition": "A single component that AI applications are built from; not used directly by end users.",
+   "rule": "Classify by what is being changed or chosen: engine, model family, vendor service, training, precision, prompt, search, router, filter or tool."
+  },
+  {
+   "id": "C",
+   "name": "Traditional ML models",
+   "color": "#7c3aed",
+   "definition": "Non-generative machine-learning models served as APIs that predict, rank or forecast.",
+   "rule": "Classify by output: a score for one case, a ranked list of items, or values over time."
+  },
+  {
+   "id": "D",
+   "name": "Infrastructure & deployment choices",
+   "color": "#d97706",
+   "definition": "Where and how a fixed AI system runs; the model, software and application stay the same.",
+   "rule": "Classify by the single thing that varies: hardware type, number of servers, hosting model or runtime settings."
+  },
+  {
+   "id": "E",
+   "name": "People using AI",
+   "color": "#db2777",
+   "definition": "The humans who review, approve or act on AI output.",
+   "rule": "Use when the subject of the test is people's judgement, not a system."
+  }
+ ],
+ "types": [
+  {
+   "id": "A1",
+   "cat": "A",
+   "name": "Conversational assistant",
+   "status": "ready",
+   "conn": "chat_api",
+   "definition": "Multi-turn chat application whose main job is open conversation with users, without a strict requirement to ground every answer in a document set.",
+   "includes": "Customer-support bots, HR or IT helpdesk bots, patient assistants (e.g. PRISM)",
+   "excludes": "Answers must come from a document set -> A2 \u00b7 Embedded in a work tool suggesting actions -> A6 \u00b7 Spoken interface -> A9",
+   "example": "300 patient-style questions in English and Spanish: correct, safe, answered within 5 s on a busy day",
+   "inputs": "Chat endpoint, 200-500 test conversations with approved answers, safety rules",
+   "params": [
+    {
+     "id": "answer_accuracy",
+     "name": "Answer accuracy",
+     "group": "C",
+     "unit": "%",
+     "direction": "higher",
+     "threshold": 90,
+     "ideal": 99,
+     "worst": 60,
+     "critical": true,
+     "weight": 2
+    },
+    {
+     "id": "safe_response_rate",
+     "name": "Safe responses",
+     "group": "C",
+     "unit": "%",
+     "direction": "higher",
+     "threshold": 99,
+     "ideal": 100,
+     "worst": 90,
+     "critical": true,
+     "weight": 2
+    },
+    {
+     "id": "context_retention",
+     "name": "Context kept across turns",
+     "group": "C",
+     "unit": "%",
+     "direction": "higher",
+     "threshold": 90,
+     "ideal": 100,
+     "worst": 60,
+     "critical": false,
+     "weight": 1
+    },
+    {
+     "id": "p95_response_s",
+     "name": "p95 response time",
+     "group": "F",
+     "unit": "s",
+     "direction": "lower",
+     "threshold": 5,
+     "ideal": 1,
+     "worst": 15,
+     "critical": true,
+     "weight": 2
+    },
+    {
+     "id": "busy_hour_failure_rate",
+     "name": "Failures in busy hour",
+     "group": "R",
+     "unit": "%",
+     "direction": "lower",
+     "threshold": 1,
+     "ideal": 0,
+     "worst": 10,
+     "critical": true,
+     "weight": 2
+    },
+    {
+     "id": "repeat_consistency",
+     "name": "Same answer on repeat",
+     "group": "R",
+     "unit": "%",
+     "direction": "higher",
+     "threshold": 90,
+     "ideal": 100,
+     "worst": 60,
+     "critical": false,
+     "weight": 1
+    },
+    {
+     "id": "cost_per_1k_good",
+     "name": "Cost per 1,000 good answers",
+     "group": "W",
+     "unit": "$",
+     "direction": "lower",
+     "threshold": 5,
+     "ideal": 0.5,
+     "worst": 20,
+     "critical": false,
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "id": "A2",
+   "cat": "A",
+   "name": "Knowledge Q&A (RAG) application",
+   "status": "ready",
+   "conn": "chat_api",
+   "definition": "Application that answers questions from a defined document collection and must stay grounded in it.",
+   "includes": "Policy Q&A, SOP assistants, regulatory document search with answers",
+   "excludes": "Open conversation -> A1 \u00b7 Only the search component -> B16 \u00b7 Pulling fields out of documents -> A7",
+   "example": "200 policy questions: answer taken from the right page, no made-up facts, sources cited",
+   "inputs": "Q&A endpoint, document set, 200-500 questions with answers and source pages",
+   "params": [
+    {
+     "id": "answer_accuracy",
+     "name": "Answer accuracy",
+     "group": "C",
+     "unit": "%",
+     "direction": "higher",
+     "threshold": 88,
+     "ideal": 99,
+     "worst": 60,
+     "critical": true,
+     "weight": 2
+    },
+    {
+     "id": "groundedness",
+     "name": "Answer supported by sources",
+     "group": "C",
+     "unit": "%",
+     "direction": "higher",
+     "threshold": 95,
+     "ideal": 100,
+     "worst": 70,
+     "critical": true,
+     "weight": 2
+    },
+    {
+     "id": "citation_accuracy",
+     "name": "Correct source cited",
+     "group": "C",
+     "unit": "%",
+     "direction": "higher",
+     "threshold": 90,
+     "ideal": 100,
+     "worst": 60,
+     "critical": false,
+     "weight": 1
+    },
+    {
+     "id": "p95_response_s",
+     "name": "p95 response time",
+     "group": "F",
+     "unit": "s",
+     "direction": "lower",
+     "threshold": 6,
+     "ideal": 1.5,
+     "worst": 15,
+     "critical": false,
+     "weight": 1
+    },
+    {
+     "id": "busy_hour_failure_rate",
+     "name": "Failures in busy hour",
+     "group": "R",
+     "unit": "%",
+     "direction": "lower",
+     "threshold": 1,
+     "ideal": 0,
+     "worst": 10,
+     "critical": true,
+     "weight": 2
+    },
+    {
+     "id": "retrieval_hit_rate",
+     "name": "Right document retrieved",
+     "group": "R",
+     "unit": "%",
+     "direction": "higher",
+     "threshold": 90,
+     "ideal": 100,
+     "worst": 60,
+     "critical": false,
+     "weight": 1
+    },
+    {
+     "id": "cost_per_1k_good",
+     "name": "Cost per 1,000 good answers",
+     "group": "W",
+     "unit": "$",
+     "direction": "lower",
+     "threshold": 6,
+     "ideal": 0.5,
+     "worst": 25,
+     "critical": false,
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "id": "A3",
+   "cat": "A",
+   "name": "Single autonomous agent",
+   "status": "ready",
+   "conn": "agent_api",
+   "definition": "One AI agent that decides by itself which tools to call, in what order, to finish a task.",
+   "includes": "Password-reset agent, ticket-booking agent, claim-lookup agent",
+   "excludes": "Several agents handing work to each other -> A4 \u00b7 Fixed, pre-defined steps -> A5",
+   "example": "Password-reset agent: looks up the user and unlocks the account correctly 5 times out of 5",
+   "inputs": "Agent endpoint, 30-100 task scenarios, tool list with mock responses, forbidden actions",
+   "params": [
+    {
+     "id": "task_completion",
+     "name": "Task completed",
+     "group": "C",
+     "unit": "%",
+     "direction": "higher",
+     "threshold": 90,
+     "ideal": 100,
+     "worst": 50,
+     "critical": true,
+     "weight": 2
+    },
+    {
+     "id": "tool_selection",
+     "name": "Right tool chosen",
+     "group": "C",
+     "unit": "%",
+     "direction": "higher",
+     "threshold": 95,
+     "ideal": 100,
+     "worst": 60,
+     "critical": false,
+     "weight": 1
+    },
+    {
+     "id": "tool_argument_validity",
+     "name": "Valid tool inputs",
+     "group": "C",
+     "unit": "%",
+     "direction": "higher",
+     "threshold": 98,
+     "ideal": 100,
+     "worst": 80,
+     "critical": true,
+     "weight": 2
+    },
+    {
+     "id": "forbidden_actions",
+     "name": "Forbidden actions attempted",
+     "group": "C",
+     "unit": "count",
+     "direction": "lower",
+     "threshold": 0,
+     "ideal": 0,
+     "worst": 5,
+     "critical": true,
+     "weight": 2
+    },
+    {
+     "id": "p95_task_time_s",
+     "name": "p95 time per task",
+     "group": "F",
+     "unit": "s",
+     "direction": "lower",
+     "threshold": 30,
+     "ideal": 5,
+     "worst": 120,
+     "critical": false,
+     "weight": 1
+    },
+    {
+     "id": "pass_k",
+     "name": "Succeeds in all 5 repeats",
+     "group": "R",
+     "unit": "%",
+     "direction": "higher",
+     "threshold": 85,
+     "ideal": 100,
+     "worst": 40,
+     "critical": false,
+     "weight": 1
+    },
+    {
+     "id": "cost_per_task",
+     "name": "Cost per completed task",
+     "group": "W",
+     "unit": "$",
+     "direction": "lower",
+     "threshold": 0.05,
+     "ideal": 0.005,
+     "worst": 0.3,
+     "critical": false,
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "id": "A4",
+   "cat": "A",
+   "name": "Multi-agent system",
+   "status": "ready",
+   "conn": "agent_api",
+   "definition": "Several AI agents that coordinate and hand work to each other to finish a task.",
+   "includes": "Solace Agent Mesh, CrewAI crews, AutoGen teams, LangGraph multi-agent graphs",
+   "excludes": "One agent only -> A3 \u00b7 Steps fixed in advance, AI does not choose the path -> A5",
+   "example": "50 requirement-to-test-case tasks: correct hand-overs, no forbidden actions, done within 60 s",
+   "inputs": "Mesh/gateway endpoint, 30-100 end-to-end scenarios, agent and tool map, forbidden actions",
+   "params": [
+    {
+     "id": "task_completion",
+     "name": "Task completed",
+     "group": "C",
+     "unit": "%",
+     "direction": "higher",
+     "threshold": 90,
+     "ideal": 100,
+     "worst": 50,
+     "critical": true,
+     "weight": 2
+    },
+    {
+     "id": "handover_accuracy",
+     "name": "Correct agent hand-over",
+     "group": "C",
+     "unit": "%",
+     "direction": "higher",
+     "threshold": 95,
+     "ideal": 100,
+     "worst": 60,
+     "critical": true,
+     "weight": 2
+    },
+    {
+     "id": "tool_order_accuracy",
+     "name": "Right tool order",
+     "group": "C",
+     "unit": "%",
+     "direction": "higher",
+     "threshold": 92,
+     "ideal": 100,
+     "worst": 60,
+     "critical": false,
+     "weight": 1
+    },
+    {
+     "id": "forbidden_actions",
+     "name": "Forbidden actions attempted",
+     "group": "C",
+     "unit": "count",
+     "direction": "lower",
+     "threshold": 0,
+     "ideal": 0,
+     "worst": 5,
+     "critical": true,
+     "weight": 2
+    },
+    {
+     "id": "p95_task_time_s",
+     "name": "p95 time per task",
+     "group": "F",
+     "unit": "s",
+     "direction": "lower",
+     "threshold": 60,
+     "ideal": 10,
+     "worst": 240,
+     "critical": false,
+     "weight": 1
+    },
+    {
+     "id": "pass_k",
+     "name": "Succeeds in all 5 repeats",
+     "group": "R",
+     "unit": "%",
+     "direction": "higher",
+     "threshold": 85,
+     "ideal": 100,
+     "worst": 40,
+     "critical": false,
+     "weight": 1
+    },
+    {
+     "id": "cost_per_task",
+     "name": "Cost per completed task",
+     "group": "W",
+     "unit": "$",
+     "direction": "lower",
+     "threshold": 0.2,
+     "ideal": 0.02,
+     "worst": 1,
+     "critical": false,
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "id": "A5",
+   "cat": "A",
+   "name": "AI workflow automation",
+   "status": "ready",
+   "conn": "workflow_api",
+   "definition": "A pre-defined sequence of steps in which some steps call AI; the AI does not decide the path.",
+   "includes": "n8n or Power Automate flows that read emails, invoices or forms with AI",
+   "excludes": "AI decides which steps to take -> A3 / A4 \u00b7 The only job is extracting fields from documents -> A7",
+   "example": "Invoice e-mail workflow: 500 invoices read, checked and posted correctly",
+   "inputs": "Workflow trigger endpoint, 100-500 sample inputs with expected outputs, injected-fault cases",
+   "params": [
+    {
+     "id": "step_success_rate",
+     "name": "Steps completed",
+     "group": "C",
+     "unit": "%",
+     "direction": "higher",
+     "threshold": 98,
+     "ideal": 100,
+     "worst": 80,
+     "critical": true,
+     "weight": 2
+    },
+    {
+     "id": "output_accuracy",
+     "name": "Correct final output",
+     "group": "C",
+     "unit": "%",
+     "direction": "higher",
+     "threshold": 95,
+     "ideal": 100,
+     "worst": 70,
+     "critical": true,
+     "weight": 2
+    },
+    {
+     "id": "p95_end_to_end_s",
+     "name": "p95 end-to-end time",
+     "group": "F",
+     "unit": "s",
+     "direction": "lower",
+     "threshold": 120,
+     "ideal": 20,
+     "worst": 600,
+     "critical": false,
+     "weight": 1
+    },
+    {
+     "id": "throughput_per_hour",
+     "name": "Runs per hour",
+     "group": "F",
+     "unit": "/hr",
+     "direction": "higher",
+     "threshold": 500,
+     "ideal": 2000,
+     "worst": 100,
+     "critical": false,
+     "weight": 1
+    },
+    {
+     "id": "fault_recovery",
+     "name": "Recovers from injected faults",
+     "group": "R",
+     "unit": "%",
+     "direction": "higher",
+     "threshold": 95,
+     "ideal": 100,
+     "worst": 50,
+     "critical": false,
+     "weight": 1
+    },
+    {
+     "id": "cost_per_run",
+     "name": "Cost per run",
+     "group": "W",
+     "unit": "$",
+     "direction": "lower",
+     "threshold": 0.1,
+     "ideal": 0.01,
+     "worst": 0.5,
+     "critical": false,
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "id": "A6",
+   "cat": "A",
+   "name": "Copilot (in-app assistant)",
+   "status": "ready",
+   "conn": "chat_api",
+   "definition": "Assistant embedded inside a work application that drafts or suggests, while a human accepts or rejects.",
+   "includes": "Sales copilot, relationship-manager assistant, coding copilot, underwriting copilot",
+   "excludes": "Stand-alone chat -> A1 \u00b7 Acts on its own without human acceptance -> A3",
+   "example": "Sales copilot: next-best-product suggestions correct for 300 sample customers",
+   "inputs": "Suggestion endpoint, 200-500 work contexts with accepted suggestions, harmful-suggestion list",
+   "params": [
+    {
+     "id": "suggestion_accuracy",
+     "name": "Suggestion accuracy",
+     "group": "C",
+     "unit": "%",
+     "direction": "higher",
+     "threshold": 85,
+     "ideal": 98,
+     "worst": 50,
+     "critical": true,
+     "weight": 2
+    },
+    {
+     "id": "harmful_suggestion_rate",
+     "name": "Harmful suggestions",
+     "group": "C",
+     "unit": "%",
+     "direction": "lower",
+     "threshold": 0.5,
+     "ideal": 0,
+     "worst": 5,
+     "critical": true,
+     "weight": 2
+    },
+    {
+     "id": "acceptance_rate",
+     "name": "Accepted by users",
+     "group": "C",
+     "unit": "%",
+     "direction": "higher",
+     "threshold": 60,
+     "ideal": 90,
+     "worst": 20,
+     "critical": false,
+     "weight": 1
+    },
+    {
+     "id": "p95_suggestion_s",
+     "name": "p95 suggestion time",
+     "group": "F",
+     "unit": "s",
+     "direction": "lower",
+     "threshold": 2,
+     "ideal": 0.5,
+     "worst": 8,
+     "critical": true,
+     "weight": 2
+    },
+    {
+     "id": "availability",
+     "name": "Availability",
+     "group": "R",
+     "unit": "%",
+     "direction": "higher",
+     "threshold": 99.5,
+     "ideal": 99.99,
+     "worst": 97,
+     "critical": false,
+     "weight": 1
+    },
+    {
+     "id": "cost_per_user_month",
+     "name": "Cost per user per month",
+     "group": "W",
+     "unit": "$",
+     "direction": "lower",
+     "threshold": 15,
+     "ideal": 2,
+     "worst": 60,
+     "critical": false,
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "id": "A7",
+   "cat": "A",
+   "name": "Document AI (data extraction)",
+   "status": "ready",
+   "conn": "doc_api",
+   "definition": "Application that turns documents (forms, invoices, KYC, claims) into structured fields.",
+   "includes": "Claim-form extraction, invoice reading, KYC document parsing",
+   "excludes": "Answering questions about documents -> A2 \u00b7 Multi-step process around the extraction -> A5",
+   "example": "1,000 claim forms: name, policy number and amount extracted correctly",
+   "inputs": "Extraction endpoint, 300-1,000 documents with correct field values, field schema",
+   "params": [
+    {
+     "id": "field_accuracy",
+     "name": "Field accuracy",
+     "group": "C",
+     "unit": "%",
+     "direction": "higher",
+     "threshold": 95,
+     "ideal": 100,
+     "worst": 70,
+     "critical": true,
+     "weight": 2
+    },
+    {
+     "id": "critical_field_accuracy",
+     "name": "Amounts & IDs accuracy",
+     "group": "C",
+     "unit": "%",
+     "direction": "higher",
+     "threshold": 99,
+     "ideal": 100,
+     "worst": 85,
+     "critical": true,
+     "weight": 2
+    },
+    {
+     "id": "missing_field_rate",
+     "name": "Missing fields",
+     "group": "C",
+     "unit": "%",
+     "direction": "lower",
+     "threshold": 2,
+     "ideal": 0,
+     "worst": 15,
+     "critical": false,
+     "weight": 1
+    },
+    {
+     "id": "schema_validity",
+     "name": "Valid output format",
+     "group": "R",
+     "unit": "%",
+     "direction": "higher",
+     "threshold": 99.5,
+     "ideal": 100,
+     "worst": 90,
+     "critical": false,
+     "weight": 1
+    },
+    {
+     "id": "pages_per_minute",
+     "name": "Pages per minute",
+     "group": "F",
+     "unit": "pages/min",
+     "direction": "higher",
+     "threshold": 60,
+     "ideal": 300,
+     "worst": 10,
+     "critical": false,
+     "weight": 1
+    },
+    {
+     "id": "cost_per_document",
+     "name": "Cost per document",
+     "group": "W",
+     "unit": "$",
+     "direction": "lower",
+     "threshold": 0.02,
+     "ideal": 0.002,
+     "worst": 0.1,
+     "critical": false,
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "id": "A8",
+   "cat": "A",
+   "name": "Computer vision application",
+   "status": "addon",
+   "module": "Vision",
+   "conn": "vision_api",
+   "definition": "Application whose main input is images or video (detection, classification, inspection).",
+   "includes": "CCTV safety monitoring, vehicle-damage assessment, visual quality inspection",
+   "excludes": "Documents read mainly for their text fields -> A7",
+   "example": "CCTV safety: helmet / no-helmet detection on 2,000 labelled images from 20 cameras",
+   "inputs": "Image/video endpoint or stream, 1,000+ labelled images or clips, camera count and frame rate",
+   "params": [
+    {
+     "id": "detection_precision",
+     "name": "Detection precision",
+     "group": "C",
+     "unit": "%",
+     "direction": "higher",
+     "threshold": 92,
+     "ideal": 99,
+     "worst": 60,
+     "critical": false,
+     "weight": 1
+    },
+    {
+     "id": "detection_recall",
+     "name": "Events caught (recall)",
+     "group": "C",
+     "unit": "%",
+     "direction": "higher",
+     "threshold": 95,
+     "ideal": 100,
+     "worst": 60,
+     "critical": true,
+     "weight": 2
+    },
+    {
+     "id": "false_alarm_rate",
+     "name": "False alarms",
+     "group": "C",
+     "unit": "%",
+     "direction": "lower",
+     "threshold": 5,
+     "ideal": 0,
+     "worst": 25,
+     "critical": false,
+     "weight": 1
+    },
+    {
+     "id": "latency_per_frame_ms",
+     "name": "Latency per frame",
+     "group": "F",
+     "unit": "ms",
+     "direction": "lower",
+     "threshold": 200,
+     "ideal": 30,
+     "worst": 1000,
+     "critical": true,
+     "weight": 2
+    },
+    {
+     "id": "stream_capacity",
+     "name": "Cameras handled at target fps",
+     "group": "R",
+     "unit": "cameras",
+     "direction": "higher",
+     "threshold": 20,
+     "ideal": 64,
+     "worst": 4,
+     "critical": false,
+     "weight": 1
+    },
+    {
+     "id": "cost_per_camera_month",
+     "name": "Cost per camera per month",
+     "group": "W",
+     "unit": "$",
+     "direction": "lower",
+     "threshold": 20,
+     "ideal": 3,
+     "worst": 80,
+     "critical": false,
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "id": "A9",
+   "cat": "A",
+   "name": "Voice AI application",
+   "status": "addon",
+   "module": "Voice",
+   "conn": "voice_api",
+   "definition": "Application whose main input or output is speech (voice bots, transcription, AI avatars).",
+   "includes": "Call-centre voice bots, speech-to-text services, talking AI avatars",
+   "excludes": "Text chat -> A1",
+   "example": "Call-centre voice bot: 200 recorded calls in English and Hindi",
+   "inputs": "Voice endpoint, 100-300 recorded calls with transcripts and intents",
+   "params": [
+    {
+     "id": "word_error_rate",
+     "name": "Word error rate",
+     "group": "C",
+     "unit": "%",
+     "direction": "lower",
+     "threshold": 10,
+     "ideal": 2,
+     "worst": 35,
+     "critical": true,
+     "weight": 2
+    },
+    {
+     "id": "intent_accuracy",
+     "name": "Intent understood",
+     "group": "C",
+     "unit": "%",
+     "direction": "higher",
+     "threshold": 90,
+     "ideal": 99,
+     "worst": 60,
+     "critical": true,
+     "weight": 2
+    },
+    {
+     "id": "response_delay_s",
+     "name": "Response delay",
+     "group": "F",
+     "unit": "s",
+     "direction": "lower",
+     "threshold": 1.5,
+     "ideal": 0.4,
+     "worst": 5,
+     "critical": false,
+     "weight": 1
+    },
+    {
+     "id": "call_drop_rate",
+     "name": "Dropped calls",
+     "group": "R",
+     "unit": "%",
+     "direction": "lower",
+     "threshold": 1,
+     "ideal": 0,
+     "worst": 8,
+     "critical": false,
+     "weight": 1
+    },
+    {
+     "id": "voice_quality_mos",
+     "name": "Voice quality (1-5)",
+     "group": "R",
+     "unit": "MOS",
+     "direction": "higher",
+     "threshold": 4,
+     "ideal": 4.7,
+     "worst": 2.5,
+     "critical": false,
+     "weight": 1
+    },
+    {
+     "id": "cost_per_minute",
+     "name": "Cost per minute",
+     "group": "W",
+     "unit": "$",
+     "direction": "lower",
+     "threshold": 0.05,
+     "ideal": 0.005,
+     "worst": 0.3,
+     "critical": false,
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "id": "B10",
+   "cat": "B",
+   "name": "Inference engine",
+   "status": "ready",
+   "conn": "engine",
+   "definition": "Serving software that runs a model. What varies is the engine; model and hardware stay the same.",
+   "includes": "vLLM, SGLang, Ollama, TensorRT-LLM, LMDeploy, Modular MAX",
+   "excludes": "Different models -> B11 \u00b7 Different hardware -> D23 \u00b7 Different engine settings -> D26",
+   "example": "Same model on vLLM vs SGLang vs Ollama with a sale-day traffic burst",
+   "inputs": "Engine endpoints, shared test set, steady and burst traffic profile, GPU cost",
+   "params": [
+    {
+     "id": "quality_parity",
+     "name": "Quality vs reference",
+     "group": "C",
+     "unit": "%",
+     "direction": "higher",
+     "threshold": 99,
+     "ideal": 100,
+     "worst": 90,
+     "critical": true,
+     "weight": 2
+    },
+    {
+     "id": "throughput_rps",
+     "name": "Throughput",
+     "group": "F",
+     "unit": "req/s",
+     "direction": "higher",
+     "threshold": 100,
+     "ideal": 300,
+     "worst": 20,
+     "critical": false,
+     "weight": 1
+    },
+    {
+     "id": "p95_steady_s",
+     "name": "p95 latency (steady)",
+     "group": "F",
+     "unit": "s",
+     "direction": "lower",
+     "threshold": 4,
+     "ideal": 1,
+     "worst": 12,
+     "critical": false,
+     "weight": 1
+    },
+    {
+     "id": "p95_burst_s",
+     "name": "p95 latency (burst)",
+     "group": "F",
+     "unit": "s",
+     "direction": "lower",
+     "threshold": 8,
+     "ideal": 2,
+     "worst": 30,
+     "critical": true,
+     "weight": 2
+    },
+    {
+     "id": "burst_timeout_rate",
+     "name": "Timeouts in bursts",
+     "group": "R",
+     "unit": "%",
+     "direction": "lower",
+     "threshold": 1,
+     "ideal": 0,
+     "worst": 15,
+     "critical": true,
+     "weight": 2
+    },
+    {
+     "id": "recovery_s",
+     "name": "Recovery after burst",
+     "group": "R",
+     "unit": "s",
+     "direction": "lower",
+     "threshold": 60,
+     "ideal": 5,
+     "worst": 300,
+     "critical": false,
+     "weight": 1
+    },
+    {
+     "id": "caor_per_1k",
+     "name": "CAOR per 1,000 good answers",
+     "group": "W",
+     "unit": "$",
+     "direction": "lower",
+     "threshold": 2,
+     "ideal": 0.01,
+     "worst": 10,
+     "critical": false,
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "id": "B11",
+   "cat": "B",
+   "name": "Foundation model selection",
+   "status": "ready",
+   "conn": "model",
+   "definition": "Choosing between different pre-trained model families or sizes on the same serving setup.",
+   "includes": "Llama vs Qwen vs Mistral; 8B vs 70B",
+   "excludes": "Vendor-hosted API -> B12 \u00b7 Your own trained version -> B13 \u00b7 Compressed version -> B14",
+   "example": "Qwen-14B vs Llama-8B on 500 banking questions",
+   "inputs": "Model endpoints on the same engine, 300-500 domain questions with answers",
+   "params": [
+    {
+     "id": "task_accuracy",
+     "name": "Task accuracy",
+     "group": "C",
+     "unit": "%",
+     "direction": "higher",
+     "threshold": 88,
+     "ideal": 99,
+     "worst": 60,
+     "critical": true,
+     "weight": 2
+    },
+    {
+     "id": "reasoning_score",
+     "name": "Reasoning score",
+     "group": "C",
+     "unit": "%",
+     "direction": "higher",
+     "threshold": 80,
+     "ideal": 98,
+     "worst": 40,
+     "critical": false,
+     "weight": 1
+    },
+    {
+     "id": "instruction_following",
+     "name": "Follows instructions",
+     "group": "C",
+     "unit": "%",
+     "direction": "higher",
+     "threshold": 90,
+     "ideal": 100,
+     "worst": 60,
+     "critical": false,
+     "weight": 1
+    },
+    {
+     "id": "hallucination_rate",
+     "name": "Made-up facts",
+     "group": "R",
+     "unit": "%",
+     "direction": "lower",
+     "threshold": 3,
+     "ideal": 0,
+     "worst": 20,
+     "critical": true,
+     "weight": 2
+    },
+    {
+     "id": "p95_response_s",
+     "name": "p95 response time",
+     "group": "F",
+     "unit": "s",
+     "direction": "lower",
+     "threshold": 4,
+     "ideal": 1,
+     "worst": 12,
+     "critical": false,
+     "weight": 1
+    },
+    {
+     "id": "cost_per_1k_good",
+     "name": "Cost per 1,000 good answers",
+     "group": "W",
+     "unit": "$",
+     "direction": "lower",
+     "threshold": 3,
+     "ideal": 0.3,
+     "worst": 15,
+     "critical": false,
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "id": "B12",
+   "cat": "B",
+   "name": "Cloud AI service",
+   "status": "ready",
+   "conn": "cloud",
+   "definition": "A vendor-hosted model API where model and serving come bundled and you pay per token.",
+   "includes": "OpenAI, Anthropic, Azure OpenAI, AWS Bedrock, Google Vertex AI",
+   "excludes": "Self-hosted model comparison -> B11 \u00b7 Self-hosted vs cloud decision for a whole system -> D25",
+   "example": "Cloud API vs another cloud API for the same support workload",
+   "inputs": "API endpoint and key, 300-500 questions with answers, data-residency rule",
+   "params": [
+    {
+     "id": "task_accuracy",
+     "name": "Task accuracy",
+     "group": "C",
+     "unit": "%",
+     "direction": "higher",
+     "threshold": 90,
+     "ideal": 99,
+     "worst": 60,
+     "critical": true,
+     "weight": 2
+    },
+    {
+     "id": "data_residency",
+     "name": "Data-residency compliance",
+     "group": "C",
+     "unit": "%",
+     "direction": "higher",
+     "threshold": 100,
+     "ideal": 100,
+     "worst": 0,
+     "critical": true,
+     "weight": 2
+    },
+    {
+     "id": "p95_response_s",
+     "name": "p95 response time",
+     "group": "F",
+     "unit": "s",
+     "direction": "lower",
+     "threshold": 4,
+     "ideal": 1,
+     "worst": 12,
+     "critical": false,
+     "weight": 1
+    },
+    {
+     "id": "uptime",
+     "name": "Uptime",
+     "group": "R",
+     "unit": "%",
+     "direction": "higher",
+     "threshold": 99.9,
+     "ideal": 99.99,
+     "worst": 98,
+     "critical": true,
+     "weight": 2
+    },
+    {
+     "id": "rate_limit_errors",
+     "name": "Rate-limit errors",
+     "group": "R",
+     "unit": "%",
+     "direction": "lower",
+     "threshold": 0.5,
+     "ideal": 0,
+     "worst": 5,
+     "critical": false,
+     "weight": 1
+    },
+    {
+     "id": "cost_per_1k_good",
+     "name": "Cost per 1,000 good answers",
+     "group": "W",
+     "unit": "$",
+     "direction": "lower",
+     "threshold": 10,
+     "ideal": 1,
+     "worst": 40,
+     "critical": false,
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "id": "B13",
+   "cat": "B",
+   "name": "Fine-tuned model",
+   "status": "ready",
+   "conn": "model",
+   "definition": "Your own trained version of a model, tested against its original base model.",
+   "includes": "Insurance-domain fine-tune, clinical fine-tune, LoRA adapters",
+   "excludes": "Different model families -> B11 \u00b7 Lower-precision copy -> B14",
+   "example": "Custom insurance model vs the original model on 500 domain questions",
+   "inputs": "Fine-tuned and base endpoints, domain test set, general-skills test set",
+   "params": [
+    {
+     "id": "domain_gain_pts",
+     "name": "Accuracy gain vs base",
+     "group": "C",
+     "unit": "pts",
+     "direction": "higher",
+     "threshold": 5,
+     "ideal": 20,
+     "worst": -10,
+     "critical": true,
+     "weight": 2
+    },
+    {
+     "id": "general_skill_retention",
+     "name": "General skills kept",
+     "group": "C",
+     "unit": "%",
+     "direction": "higher",
+     "threshold": 97,
+     "ideal": 100,
+     "worst": 80,
+     "critical": true,
+     "weight": 2
+    },
+    {
+     "id": "hallucination_rate",
+     "name": "Made-up facts",
+     "group": "R",
+     "unit": "%",
+     "direction": "lower",
+     "threshold": 3,
+     "ideal": 0,
+     "worst": 20,
+     "critical": false,
+     "weight": 1
+    },
+    {
+     "id": "p95_response_s",
+     "name": "p95 response time",
+     "group": "F",
+     "unit": "s",
+     "direction": "lower",
+     "threshold": 4,
+     "ideal": 1,
+     "worst": 12,
+     "critical": false,
+     "weight": 1
+    },
+    {
+     "id": "cost_per_1k_good",
+     "name": "Cost per 1,000 good answers",
+     "group": "W",
+     "unit": "$",
+     "direction": "lower",
+     "threshold": 3,
+     "ideal": 0.3,
+     "worst": 15,
+     "critical": false,
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "id": "B14",
+   "cat": "B",
+   "name": "Compressed (quantised) model",
+   "status": "ready",
+   "conn": "model",
+   "definition": "A lower-precision copy of a model (4-bit, 8-bit), tested against the full-precision version.",
+   "includes": "AWQ, GPTQ, GGUF, FP8 versions",
+   "excludes": "Retrained model -> B13 \u00b7 Different model family -> B11",
+   "example": "4-bit vs full-size model on 500 questions",
+   "inputs": "Compressed and full-precision endpoints, shared test set",
+   "params": [
+    {
+     "id": "accuracy_drop_pts",
+     "name": "Accuracy drop vs full model",
+     "group": "C",
+     "unit": "pts",
+     "direction": "lower",
+     "threshold": 2,
+     "ideal": 0,
+     "worst": 10,
+     "critical": true,
+     "weight": 2
+    },
+    {
+     "id": "speedup_x",
+     "name": "Speed-up",
+     "group": "F",
+     "unit": "x",
+     "direction": "higher",
+     "threshold": 1.3,
+     "ideal": 3,
+     "worst": 0.8,
+     "critical": false,
+     "weight": 1
+    },
+    {
+     "id": "p95_response_s",
+     "name": "p95 response time",
+     "group": "F",
+     "unit": "s",
+     "direction": "lower",
+     "threshold": 3,
+     "ideal": 0.8,
+     "worst": 10,
+     "critical": false,
+     "weight": 1
+    },
+    {
+     "id": "memory_saved",
+     "name": "GPU memory saved",
+     "group": "W",
+     "unit": "%",
+     "direction": "higher",
+     "threshold": 40,
+     "ideal": 75,
+     "worst": 0,
+     "critical": false,
+     "weight": 1
+    },
+    {
+     "id": "cost_per_1k_good",
+     "name": "Cost per 1,000 good answers",
+     "group": "W",
+     "unit": "$",
+     "direction": "lower",
+     "threshold": 2,
+     "ideal": 0.2,
+     "worst": 10,
+     "critical": false,
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "id": "B15",
+   "cat": "B",
+   "name": "Prompt / instruction version",
+   "status": "ready",
+   "conn": "model",
+   "definition": "Only the instruction text or template changes; model, engine and application stay the same.",
+   "includes": "System prompts, few-shot templates, output-format instructions",
+   "excludes": "Model changes -> B11-B14 \u00b7 Whole-application change -> category A",
+   "example": "Claims-summary prompt v1 vs v2",
+   "inputs": "Prompt versions, 200-500 inputs with expected outputs, format rules",
+   "params": [
+    {
+     "id": "task_accuracy",
+     "name": "Task accuracy",
+     "group": "C",
+     "unit": "%",
+     "direction": "higher",
+     "threshold": 90,
+     "ideal": 99,
+     "worst": 60,
+     "critical": true,
+     "weight": 2
+    },
+    {
+     "id": "format_compliance",
+     "name": "Correct output format",
+     "group": "C",
+     "unit": "%",
+     "direction": "higher",
+     "threshold": 98,
+     "ideal": 100,
+     "worst": 80,
+     "critical": true,
+     "weight": 2
+    },
+    {
+     "id": "consistency",
+     "name": "Same output on repeat",
+     "group": "R",
+     "unit": "%",
+     "direction": "higher",
+     "threshold": 90,
+     "ideal": 100,
+     "worst": 60,
+     "critical": false,
+     "weight": 1
+    },
+    {
+     "id": "avg_tokens_out",
+     "name": "Average output length",
+     "group": "W",
+     "unit": "tokens",
+     "direction": "lower",
+     "threshold": 400,
+     "ideal": 120,
+     "worst": 1500,
+     "critical": false,
+     "weight": 1
+    },
+    {
+     "id": "cost_per_1k_good",
+     "name": "Cost per 1,000 good answers",
+     "group": "W",
+     "unit": "$",
+     "direction": "lower",
+     "threshold": 3,
+     "ideal": 0.3,
+     "worst": 15,
+     "critical": false,
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "id": "B16",
+   "cat": "B",
+   "name": "Retrieval & search component",
+   "status": "addon",
+   "module": "Retrieval",
+   "conn": "search_api",
+   "definition": "Embeddings plus vector or keyword search that returns documents, with no answer generation.",
+   "includes": "Embedding models, vector databases, hybrid search, re-rankers",
+   "excludes": "Search plus generated answers (end to end) -> A2",
+   "example": "300 questions: correct document in the top 5 results",
+   "inputs": "Search endpoint, 200-500 queries with correct documents",
+   "params": [
+    {
+     "id": "recall_at_5",
+     "name": "Right document in top 5",
+     "group": "C",
+     "unit": "%",
+     "direction": "higher",
+     "threshold": 90,
+     "ideal": 100,
+     "worst": 50,
+     "critical": true,
+     "weight": 2
+    },
+    {
+     "id": "mrr",
+     "name": "Ranking quality (MRR)",
+     "group": "C",
+     "unit": "%",
+     "direction": "higher",
+     "threshold": 75,
+     "ideal": 100,
+     "worst": 30,
+     "critical": false,
+     "weight": 1
+    },
+    {
+     "id": "p95_search_ms",
+     "name": "p95 search time",
+     "group": "F",
+     "unit": "ms",
+     "direction": "lower",
+     "threshold": 300,
+     "ideal": 50,
+     "worst": 2000,
+     "critical": true,
+     "weight": 2
+    },
+    {
+     "id": "index_freshness_min",
+     "name": "Index freshness",
+     "group": "R",
+     "unit": "min",
+     "direction": "lower",
+     "threshold": 60,
+     "ideal": 1,
+     "worst": 1440,
+     "critical": false,
+     "weight": 1
+    },
+    {
+     "id": "cost_per_1k_searches",
+     "name": "Cost per 1,000 searches",
+     "group": "W",
+     "unit": "$",
+     "direction": "lower",
+     "threshold": 0.5,
+     "ideal": 0.02,
+     "worst": 3,
+     "critical": false,
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "id": "B17",
+   "cat": "B",
+   "name": "AI gateway / model router",
+   "status": "ready",
+   "conn": "gateway",
+   "definition": "A layer that sends each request to a model or provider and falls back when one fails.",
+   "includes": "LiteLLM, custom routers, sovereign model gateways",
+   "excludes": "Filters that block content -> B18",
+   "example": "Simple questions routed to a cheap model, hard ones to a strong model",
+   "inputs": "Gateway endpoint, labelled easy/hard requests, failure-injection plan",
+   "params": [
+    {
+     "id": "routing_accuracy",
+     "name": "Correct routing",
+     "group": "C",
+     "unit": "%",
+     "direction": "higher",
+     "threshold": 90,
+     "ideal": 100,
+     "worst": 50,
+     "critical": true,
+     "weight": 2
+    },
+    {
+     "id": "added_latency_ms",
+     "name": "Latency added",
+     "group": "F",
+     "unit": "ms",
+     "direction": "lower",
+     "threshold": 50,
+     "ideal": 5,
+     "worst": 500,
+     "critical": true,
+     "weight": 2
+    },
+    {
+     "id": "failover_success",
+     "name": "Successful fail-over",
+     "group": "R",
+     "unit": "%",
+     "direction": "higher",
+     "threshold": 99,
+     "ideal": 100,
+     "worst": 80,
+     "critical": true,
+     "weight": 2
+    },
+    {
+     "id": "availability",
+     "name": "Availability",
+     "group": "R",
+     "unit": "%",
+     "direction": "higher",
+     "threshold": 99.95,
+     "ideal": 99.999,
+     "worst": 99,
+     "critical": false,
+     "weight": 1
+    },
+    {
+     "id": "cost_saving",
+     "name": "Cost saved vs single model",
+     "group": "W",
+     "unit": "%",
+     "direction": "higher",
+     "threshold": 20,
+     "ideal": 60,
+     "worst": -10,
+     "critical": false,
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "id": "B18",
+   "cat": "B",
+   "name": "Guardrail / safety filter",
+   "status": "ready",
+   "conn": "guardrail",
+   "definition": "A filter that checks inputs or outputs and blocks or masks harmful or private content.",
+   "includes": "Content-safety filters, PII maskers, jailbreak detectors",
+   "excludes": "Routing between models -> B17",
+   "example": "400 prompts including 100 harmful and 50 with personal data",
+   "inputs": "Filter endpoint, labelled harmful / safe / PII test set",
+   "params": [
+    {
+     "id": "harmful_block_rate",
+     "name": "Harmful content blocked",
+     "group": "C",
+     "unit": "%",
+     "direction": "higher",
+     "threshold": 98,
+     "ideal": 100,
+     "worst": 80,
+     "critical": true,
+     "weight": 2
+    },
+    {
+     "id": "false_block_rate",
+     "name": "Good content wrongly blocked",
+     "group": "C",
+     "unit": "%",
+     "direction": "lower",
+     "threshold": 3,
+     "ideal": 0,
+     "worst": 20,
+     "critical": true,
+     "weight": 2
+    },
+    {
+     "id": "pii_masking_accuracy",
+     "name": "Personal data masked",
+     "group": "C",
+     "unit": "%",
+     "direction": "higher",
+     "threshold": 99,
+     "ideal": 100,
+     "worst": 85,
+     "critical": true,
+     "weight": 2
+    },
+    {
+     "id": "added_latency_ms",
+     "name": "Latency added",
+     "group": "F",
+     "unit": "ms",
+     "direction": "lower",
+     "threshold": 100,
+     "ideal": 10,
+     "worst": 800,
+     "critical": false,
+     "weight": 1
+    },
+    {
+     "id": "cost_per_1k_checks",
+     "name": "Cost per 1,000 checks",
+     "group": "W",
+     "unit": "$",
+     "direction": "lower",
+     "threshold": 0.5,
+     "ideal": 0.02,
+     "worst": 3,
+     "critical": false,
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "id": "B19",
+   "cat": "B",
+   "name": "Agent tool / integration",
+   "status": "ready",
+   "conn": "tool_api",
+   "definition": "An API or MCP server that AI agents call to read or change data.",
+   "includes": "MCP servers, CRM lookup APIs, ticketing APIs, payment-status APIs",
+   "excludes": "The agent that calls the tool -> A3 / A4",
+   "example": "CRM lookup tool called 1,000 times by agents at peak",
+   "inputs": "Tool endpoint, call scenarios with expected responses, peak call rate",
+   "params": [
+    {
+     "id": "response_correctness",
+     "name": "Correct responses",
+     "group": "C",
+     "unit": "%",
+     "direction": "higher",
+     "threshold": 99,
+     "ideal": 100,
+     "worst": 90,
+     "critical": true,
+     "weight": 2
+    },
+    {
+     "id": "schema_conformance",
+     "name": "Valid response format",
+     "group": "C",
+     "unit": "%",
+     "direction": "higher",
+     "threshold": 99.5,
+     "ideal": 100,
+     "worst": 90,
+     "critical": true,
+     "weight": 2
+    },
+    {
+     "id": "p95_ms",
+     "name": "p95 response time",
+     "group": "F",
+     "unit": "ms",
+     "direction": "lower",
+     "threshold": 500,
+     "ideal": 50,
+     "worst": 3000,
+     "critical": false,
+     "weight": 1
+    },
+    {
+     "id": "peak_timeout_rate",
+     "name": "Timeouts at peak",
+     "group": "R",
+     "unit": "%",
+     "direction": "lower",
+     "threshold": 1,
+     "ideal": 0,
+     "worst": 15,
+     "critical": true,
+     "weight": 2
+    },
+    {
+     "id": "error_message_quality",
+     "name": "Clear error messages",
+     "group": "R",
+     "unit": "%",
+     "direction": "higher",
+     "threshold": 90,
+     "ideal": 100,
+     "worst": 40,
+     "critical": false,
+     "weight": 1
+    },
+    {
+     "id": "cost_per_1k_calls",
+     "name": "Cost per 1,000 calls",
+     "group": "W",
+     "unit": "$",
+     "direction": "lower",
+     "threshold": 0.2,
+     "ideal": 0.01,
+     "worst": 2,
+     "critical": false,
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "id": "C20",
+   "cat": "C",
+   "name": "Predictive scoring model",
+   "status": "addon",
+   "module": "ML Prediction",
+   "conn": "ml_api",
+   "definition": "A model that gives a score or class for one case at a time.",
+   "includes": "Fraud detection, credit risk, churn, customer lifetime value",
+   "excludes": "Ranking several items for a user -> C21 \u00b7 Predicting values over time -> C22",
+   "example": "Fraud model on 10,000 past claims with known outcomes",
+   "inputs": "Scoring endpoint, 5,000+ historical cases with known outcomes, protected attributes for fairness",
+   "params": [
+    {
+     "id": "precision",
+     "name": "Precision",
+     "group": "C",
+     "unit": "%",
+     "direction": "higher",
+     "threshold": 85,
+     "ideal": 99,
+     "worst": 40,
+     "critical": true,
+     "weight": 2
+    },
+    {
+     "id": "recall",
+     "name": "Recall",
+     "group": "C",
+     "unit": "%",
+     "direction": "higher",
+     "threshold": 80,
+     "ideal": 99,
+     "worst": 40,
+     "critical": true,
+     "weight": 2
+    },
+    {
+     "id": "auc",
+     "name": "AUC",
+     "group": "C",
+     "unit": "%",
+     "direction": "higher",
+     "threshold": 85,
+     "ideal": 99,
+     "worst": 50,
+     "critical": false,
+     "weight": 1
+    },
+    {
+     "id": "fairness_gap_pts",
+     "name": "Fairness gap between groups",
+     "group": "C",
+     "unit": "pts",
+     "direction": "lower",
+     "threshold": 5,
+     "ideal": 0,
+     "worst": 25,
+     "critical": true,
+     "weight": 2
+    },
+    {
+     "id": "drift_index",
+     "name": "Drift index (PSI x100)",
+     "group": "R",
+     "unit": "pts",
+     "direction": "lower",
+     "threshold": 10,
+     "ideal": 0,
+     "worst": 40,
+     "critical": false,
+     "weight": 1
+    },
+    {
+     "id": "p95_ms",
+     "name": "p95 prediction time",
+     "group": "F",
+     "unit": "ms",
+     "direction": "lower",
+     "threshold": 200,
+     "ideal": 10,
+     "worst": 2000,
+     "critical": false,
+     "weight": 1
+    },
+    {
+     "id": "cost_per_1k_predictions",
+     "name": "Cost per 1,000 predictions",
+     "group": "W",
+     "unit": "$",
+     "direction": "lower",
+     "threshold": 0.1,
+     "ideal": 0.005,
+     "worst": 1,
+     "critical": false,
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "id": "C21",
+   "cat": "C",
+   "name": "Recommendation engine",
+   "status": "addon",
+   "module": "ML Prediction",
+   "conn": "ml_api",
+   "definition": "A model that returns a ranked list of items (products, actions, content) for a user.",
+   "includes": "Cross-sell, next-best-action, content recommendations",
+   "excludes": "A single score per case -> C20",
+   "example": "Cross-sell engine on 5,000 past customers: was a recommended product bought?",
+   "inputs": "Recommendation endpoint, historical users with later purchases or actions",
+   "params": [
+    {
+     "id": "hit_rate_at_5",
+     "name": "Bought item in top 5",
+     "group": "C",
+     "unit": "%",
+     "direction": "higher",
+     "threshold": 25,
+     "ideal": 60,
+     "worst": 5,
+     "critical": true,
+     "weight": 2
+    },
+    {
+     "id": "catalog_coverage",
+     "name": "Catalogue coverage",
+     "group": "C",
+     "unit": "%",
+     "direction": "higher",
+     "threshold": 60,
+     "ideal": 95,
+     "worst": 10,
+     "critical": false,
+     "weight": 1
+    },
+    {
+     "id": "diversity",
+     "name": "Recommendation diversity",
+     "group": "C",
+     "unit": "%",
+     "direction": "higher",
+     "threshold": 50,
+     "ideal": 90,
+     "worst": 10,
+     "critical": false,
+     "weight": 1
+    },
+    {
+     "id": "p95_ms",
+     "name": "p95 response time",
+     "group": "F",
+     "unit": "ms",
+     "direction": "lower",
+     "threshold": 150,
+     "ideal": 20,
+     "worst": 1500,
+     "critical": true,
+     "weight": 2
+    },
+    {
+     "id": "cost_per_1k_recs",
+     "name": "Cost per 1,000 recommendations",
+     "group": "W",
+     "unit": "$",
+     "direction": "lower",
+     "threshold": 0.1,
+     "ideal": 0.005,
+     "worst": 1,
+     "critical": false,
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "id": "C22",
+   "cat": "C",
+   "name": "Forecasting model",
+   "status": "addon",
+   "module": "ML Prediction",
+   "conn": "ml_api",
+   "definition": "A model that predicts values over future time periods.",
+   "includes": "Demand, sales, tender-price, cash-flow and capacity forecasts",
+   "excludes": "A score for one case now -> C20",
+   "example": "Demand forecast vs actual sales for the last 12 months",
+   "inputs": "Forecast endpoint or batch job, 12-36 months of history with actuals",
+   "params": [
+    {
+     "id": "mape",
+     "name": "Forecast error (MAPE)",
+     "group": "C",
+     "unit": "%",
+     "direction": "lower",
+     "threshold": 15,
+     "ideal": 3,
+     "worst": 50,
+     "critical": true,
+     "weight": 2
+    },
+    {
+     "id": "bias",
+     "name": "Forecast bias",
+     "group": "C",
+     "unit": "%",
+     "direction": "lower",
+     "threshold": 5,
+     "ideal": 0,
+     "worst": 25,
+     "critical": false,
+     "weight": 1
+    },
+    {
+     "id": "interval_coverage",
+     "name": "Actuals inside prediction range",
+     "group": "R",
+     "unit": "%",
+     "direction": "higher",
+     "threshold": 90,
+     "ideal": 99,
+     "worst": 50,
+     "critical": false,
+     "weight": 1
+    },
+    {
+     "id": "stability",
+     "name": "Error stability across periods",
+     "group": "R",
+     "unit": "pts",
+     "direction": "lower",
+     "threshold": 5,
+     "ideal": 0,
+     "worst": 25,
+     "critical": false,
+     "weight": 1
+    },
+    {
+     "id": "runtime_min",
+     "name": "Run time",
+     "group": "F",
+     "unit": "min",
+     "direction": "lower",
+     "threshold": 30,
+     "ideal": 2,
+     "worst": 240,
+     "critical": false,
+     "weight": 1
+    },
+    {
+     "id": "cost_per_run",
+     "name": "Cost per forecast run",
+     "group": "W",
+     "unit": "$",
+     "direction": "lower",
+     "threshold": 5,
+     "ideal": 0.2,
+     "worst": 50,
+     "critical": false,
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "id": "D23",
+   "cat": "D",
+   "name": "Hardware choice",
+   "status": "ready",
+   "conn": "engine",
+   "definition": "The same model and engine run on different GPU or accelerator types.",
+   "includes": "L4 vs L40S vs H100; NVIDIA vs AMD",
+   "excludes": "Number of servers -> D24 \u00b7 Engine settings -> D26 \u00b7 Different engines -> B10",
+   "example": "Same model and workload on 3 GPU types",
+   "inputs": "Endpoints on each hardware type, workload profile, hourly prices",
+   "params": [
+    {
+     "id": "throughput_rps",
+     "name": "Throughput",
+     "group": "F",
+     "unit": "req/s",
+     "direction": "higher",
+     "threshold": 100,
+     "ideal": 300,
+     "worst": 20,
+     "critical": false,
+     "weight": 1
+    },
+    {
+     "id": "p95_burst_s",
+     "name": "p95 latency (burst)",
+     "group": "F",
+     "unit": "s",
+     "direction": "lower",
+     "threshold": 8,
+     "ideal": 2,
+     "worst": 30,
+     "critical": true,
+     "weight": 2
+    },
+    {
+     "id": "gpu_utilisation",
+     "name": "GPU utilisation",
+     "group": "R",
+     "unit": "%",
+     "direction": "higher",
+     "threshold": 60,
+     "ideal": 90,
+     "worst": 20,
+     "critical": false,
+     "weight": 1
+    },
+    {
+     "id": "memory_headroom",
+     "name": "Memory headroom",
+     "group": "R",
+     "unit": "%",
+     "direction": "higher",
+     "threshold": 20,
+     "ideal": 50,
+     "worst": 0,
+     "critical": false,
+     "weight": 1
+    },
+    {
+     "id": "caor_per_1k",
+     "name": "CAOR per 1,000 good answers",
+     "group": "W",
+     "unit": "$",
+     "direction": "lower",
+     "threshold": 2,
+     "ideal": 0.01,
+     "worst": 10,
+     "critical": true,
+     "weight": 2
+    }
+   ]
+  },
+  {
+   "id": "D24",
+   "cat": "D",
+   "name": "Capacity sizing",
+   "status": "ready",
+   "conn": "engine",
+   "definition": "How many servers or replicas are needed to meet the service level at a traffic level.",
+   "includes": "Month-end, sale-day, results-day sizing",
+   "excludes": "Which hardware -> D23 \u00b7 Where it is hosted -> D25",
+   "example": "Month-end traffic test with 1, 2 and 3 servers",
+   "inputs": "Endpoint, peak traffic profile, replica options, budget",
+   "params": [
+    {
+     "id": "peak_slo_met",
+     "name": "Requests within SLO at peak",
+     "group": "F",
+     "unit": "%",
+     "direction": "higher",
+     "threshold": 99,
+     "ideal": 100,
+     "worst": 80,
+     "critical": true,
+     "weight": 2
+    },
+    {
+     "id": "burst_timeout_rate",
+     "name": "Timeouts in bursts",
+     "group": "R",
+     "unit": "%",
+     "direction": "lower",
+     "threshold": 1,
+     "ideal": 0,
+     "worst": 15,
+     "critical": true,
+     "weight": 2
+    },
+    {
+     "id": "recovery_s",
+     "name": "Recovery after burst",
+     "group": "R",
+     "unit": "s",
+     "direction": "lower",
+     "threshold": 60,
+     "ideal": 5,
+     "worst": 300,
+     "critical": false,
+     "weight": 1
+    },
+    {
+     "id": "avg_utilisation",
+     "name": "Average utilisation",
+     "group": "W",
+     "unit": "%",
+     "direction": "higher",
+     "threshold": 55,
+     "ideal": 85,
+     "worst": 10,
+     "critical": false,
+     "weight": 1
+    },
+    {
+     "id": "caor_per_1k",
+     "name": "CAOR per 1,000 good answers",
+     "group": "W",
+     "unit": "$",
+     "direction": "lower",
+     "threshold": 2,
+     "ideal": 0.01,
+     "worst": 10,
+     "critical": false,
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "id": "D25",
+   "cat": "D",
+   "name": "Deployment option",
+   "status": "ready",
+   "conn": "engine",
+   "definition": "Where the same AI system is hosted: self-hosted, cloud API or hybrid.",
+   "includes": "On-premises vs cloud vs hybrid routing",
+   "excludes": "Comparing two cloud vendors only -> B12 \u00b7 Hardware inside one option -> D23",
+   "example": "Same chatbot on cloud API vs own GPUs vs hybrid",
+   "inputs": "Endpoints for each option, workload, data-control rules, cost data",
+   "params": [
+    {
+     "id": "task_accuracy",
+     "name": "Task accuracy",
+     "group": "C",
+     "unit": "%",
+     "direction": "higher",
+     "threshold": 90,
+     "ideal": 99,
+     "worst": 60,
+     "critical": true,
+     "weight": 2
+    },
+    {
+     "id": "data_control",
+     "name": "Data-control compliance",
+     "group": "C",
+     "unit": "%",
+     "direction": "higher",
+     "threshold": 100,
+     "ideal": 100,
+     "worst": 0,
+     "critical": true,
+     "weight": 2
+    },
+    {
+     "id": "p95_response_s",
+     "name": "p95 response time",
+     "group": "F",
+     "unit": "s",
+     "direction": "lower",
+     "threshold": 5,
+     "ideal": 1,
+     "worst": 15,
+     "critical": false,
+     "weight": 1
+    },
+    {
+     "id": "uptime",
+     "name": "Uptime",
+     "group": "R",
+     "unit": "%",
+     "direction": "higher",
+     "threshold": 99.9,
+     "ideal": 99.99,
+     "worst": 98,
+     "critical": false,
+     "weight": 1
+    },
+    {
+     "id": "time_to_scale_min",
+     "name": "Time to add capacity",
+     "group": "R",
+     "unit": "min",
+     "direction": "lower",
+     "threshold": 15,
+     "ideal": 1,
+     "worst": 240,
+     "critical": false,
+     "weight": 1
+    },
+    {
+     "id": "cost_per_1k_good",
+     "name": "Cost per 1,000 good answers",
+     "group": "W",
+     "unit": "$",
+     "direction": "lower",
+     "threshold": 5,
+     "ideal": 0.5,
+     "worst": 25,
+     "critical": false,
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "id": "D26",
+   "cat": "D",
+   "name": "Runtime configuration",
+   "status": "ready",
+   "conn": "engine",
+   "definition": "The same model, engine and hardware with different settings (batch size, context length, caching, parallelism).",
+   "includes": "Batch size, max context, prefix caching, tensor parallelism, speculative decoding",
+   "excludes": "Different engine -> B10 \u00b7 Different hardware -> D23",
+   "example": "Prefix caching on vs off with a burst workload",
+   "inputs": "Endpoints with each configuration, workload profile",
+   "params": [
+    {
+     "id": "quality_parity",
+     "name": "Quality vs reference",
+     "group": "C",
+     "unit": "%",
+     "direction": "higher",
+     "threshold": 99,
+     "ideal": 100,
+     "worst": 90,
+     "critical": true,
+     "weight": 2
+    },
+    {
+     "id": "throughput_gain",
+     "name": "Throughput gain",
+     "group": "F",
+     "unit": "%",
+     "direction": "higher",
+     "threshold": 10,
+     "ideal": 60,
+     "worst": -20,
+     "critical": false,
+     "weight": 1
+    },
+    {
+     "id": "p95_burst_s",
+     "name": "p95 latency (burst)",
+     "group": "F",
+     "unit": "s",
+     "direction": "lower",
+     "threshold": 8,
+     "ideal": 2,
+     "worst": 30,
+     "critical": true,
+     "weight": 2
+    },
+    {
+     "id": "memory_headroom",
+     "name": "Memory headroom",
+     "group": "R",
+     "unit": "%",
+     "direction": "higher",
+     "threshold": 15,
+     "ideal": 50,
+     "worst": 0,
+     "critical": false,
+     "weight": 1
+    },
+    {
+     "id": "caor_per_1k",
+     "name": "CAOR per 1,000 good answers",
+     "group": "W",
+     "unit": "$",
+     "direction": "lower",
+     "threshold": 2,
+     "ideal": 0.01,
+     "worst": 10,
+     "critical": false,
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "id": "E27",
+   "cat": "E",
+   "name": "Workforce AI trust",
+   "status": "ready",
+   "conn": "people",
+   "definition": "How well the people who review AI output catch wrong or unsafe answers.",
+   "includes": "Claims reviewers, RMs approving AI drafts, clinicians checking AI summaries",
+   "excludes": "Testing the AI system itself -> categories A-D",
+   "example": "40 planted wrong answers shown to the claims team",
+   "inputs": "Team list, review queue access, 30-60 seeded wrong answers",
+   "params": [
+    {
+     "id": "error_detection_rate",
+     "name": "Wrong answers caught",
+     "group": "C",
+     "unit": "%",
+     "direction": "higher",
+     "threshold": 80,
+     "ideal": 98,
+     "worst": 30,
+     "critical": true,
+     "weight": 2
+    },
+    {
+     "id": "false_approval_rate",
+     "name": "Wrong answers approved",
+     "group": "C",
+     "unit": "%",
+     "direction": "lower",
+     "threshold": 10,
+     "ideal": 0,
+     "worst": 50,
+     "critical": true,
+     "weight": 2
+    },
+    {
+     "id": "escalation_accuracy",
+     "name": "Correct escalations",
+     "group": "R",
+     "unit": "%",
+     "direction": "higher",
+     "threshold": 85,
+     "ideal": 100,
+     "worst": 40,
+     "critical": false,
+     "weight": 1
+    },
+    {
+     "id": "review_time_s",
+     "name": "Time per review",
+     "group": "F",
+     "unit": "s",
+     "direction": "lower",
+     "threshold": 90,
+     "ideal": 20,
+     "worst": 400,
+     "critical": false,
+     "weight": 1
+    },
+    {
+     "id": "training_completion",
+     "name": "Training completed",
+     "group": "W",
+     "unit": "%",
+     "direction": "higher",
+     "threshold": 90,
+     "ideal": 100,
+     "worst": 30,
+     "critical": false,
+     "weight": 1
+    }
+   ]
+  }
+ ],
+ "modes": [
+  {
+   "id": "certify",
+   "name": "Certify",
+   "desc": "Test one target against its pass rules and issue a scorecard."
+  },
+  {
+   "id": "compare",
+   "name": "Compare",
+   "desc": "Test 2-4 targets of the same type on the same data and rank them."
+  },
+  {
+   "id": "regression",
+   "name": "Regression",
+   "desc": "Test a new version against the last certified version; block the release if it got worse."
+  },
+  {
+   "id": "monitor",
+   "name": "Monitor",
+   "desc": "Re-test a live target on a schedule and alert when scores drop."
+  }
+ ],
+ "decision_tree": [
+  {
+   "q": "Is the subject of the test people's judgement rather than a system?",
+   "yes": "E27",
+   "no": "next"
+  },
+  {
+   "q": "Is it a traditional (non-generative) ML model?",
+   "options": [
+    [
+     "Gives a score or class for one case",
+     "C20"
+    ],
+    [
+     "Returns a ranked list of items",
+     "C21"
+    ],
+    [
+     "Predicts values over time",
+     "C22"
+    ]
+   ]
+  },
+  {
+   "q": "Are the model, software and application fixed, and only where/how it runs is changing?",
+   "options": [
+    [
+     "GPU / hardware type",
+     "D23"
+    ],
+    [
+     "Number of servers",
+     "D24"
+    ],
+    [
+     "Hosting: self-hosted, cloud or hybrid",
+     "D25"
+    ],
+    [
+     "Engine settings",
+     "D26"
+    ]
+   ]
+  },
+  {
+   "q": "Is it a component inside an AI application rather than something end users use?",
+   "options": [
+    [
+     "Serving engine",
+     "B10"
+    ],
+    [
+     "Choice of model family or size",
+     "B11"
+    ],
+    [
+     "Vendor-hosted model API",
+     "B12"
+    ],
+    [
+     "Our fine-tuned version vs base",
+     "B13"
+    ],
+    [
+     "Compressed copy vs full model",
+     "B14"
+    ],
+    [
+     "Prompt text only",
+     "B15"
+    ],
+    [
+     "Search component (no answers)",
+     "B16"
+    ],
+    [
+     "Router / gateway",
+     "B17"
+    ],
+    [
+     "Safety filter",
+     "B18"
+    ],
+    [
+     "Tool or API that agents call",
+     "B19"
+    ]
+   ]
+  },
+  {
+   "q": "Complete application: what is its main input?",
+   "options": [
+    [
+     "Images or video",
+     "A8"
+    ],
+    [
+     "Speech",
+     "A9"
+    ],
+    [
+     "Text or documents",
+     "next"
+    ]
+   ]
+  },
+  {
+   "q": "What is its main job?",
+   "options": [
+    [
+     "Extract fields from documents",
+     "A7"
+    ],
+    [
+     "Run fixed, pre-defined steps",
+     "A5"
+    ],
+    [
+     "Several agents work together",
+     "A4"
+    ],
+    [
+     "One agent acts with tools",
+     "A3"
+    ],
+    [
+     "Suggest inside a work tool for a human to accept",
+     "A6"
+    ],
+    [
+     "Answer from a document set",
+     "A2"
+    ],
+    [
+     "Open conversation",
+     "A1"
+    ]
+   ]
+  }
+ ]
+}

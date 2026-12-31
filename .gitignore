@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+.venv/
+*.db
+.pytest_cache/
+.ruff_cache/
+node_modules/
+dist/
+.env
+.evaluation.json
+.DS_Store
+evidence_pack.json
+*.tsbuildinfo

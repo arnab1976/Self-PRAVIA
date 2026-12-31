@@ -1,0 +1,13 @@
+{
+  "name": "PRISM Clinical Assistant",
+  "type_id": "A1",
+  "version": "2.3",
+  "endpoint": "https://prism.medicore.example/api/chat",
+  "adapter": "openai_compat",
+  "model_name": "default",
+  "owner": "omar@medicore.demo",
+  "environment": "Production",
+  "test_items": 300,
+  "monitor": "weekly",
+  "overrides": { "answer_accuracy": 92 }
+}
